@@ -1,6 +1,6 @@
 {
   "app": "10strings",
-  "updatedAt": "2026-12-31T09:53:54.276Z",
+  "updatedAt": "2026-12-31T09:57:27.165Z",
   "songs": [
     {
       "id": "song-nirvana-where-did-you-sleep",
@@ -45,6 +45,17 @@
       "sourceUrl": "https://tabs.ultimate-guitar.com/tab/scorpions/wind-of-change-ukulele-1270993",
       "updatedAt": "2026-12-31T09:15:00Z",
       "content": "Intro:\nF   Dmi   F   Dmi   Ami   Dmi   G\n\nVerse 1:\nC                  Dmi\nI follow the Moskva, down to Gorky Park\n                    C      Dmi     Ami     G\nListening to the wind of change\nC                    Dmi\nAn August summer night, soldiers passing by\n                    C      Dmi     Ami     G\nListening to the wind of change\n\nChorus:\nC       G          Dmi           G\nTake me to the magic of the moment\n       C            G\nOn a glory night\n          Dmi              G              Ami\nWhere the children of tomorrow dream away\nF              G        C\nIn the wind of change"
+    },
+    {
+      "id": "song-1798711046770-s9bk",
+      "title": "Modra",
+      "artist": "Zluty Pes",
+      "capo": "",
+      "content": "Předehra: G-D-Ami-D-Ami-Emi-D\n\n  G         D            C      D\n1. Modrá je planeta, kde můžete žít\n  G         D            C      D\n   Modrá je voda, kterou musíme pít\n  G         D            C      D\n   Modrá je obloha, když odejde mrak\n            F       C        G\n   Modrá je dobrá - už je to tak\n\n  G         D      C       D\n2. Modrá je Milka, ta naše kráva\n  G         D    C         D\n   Modrá je prej v Americe tráva\n  G         D        C       D\n   Modrá je údajně i polární liška\n            F            C         G\n   Senzačně modrá je moje vojenská knížka\n\n        C                              G\nR: Jako nálada, když zahrajou poslední kus\n            F       C     F      G\n   Modrá je naděje, láska i moje blues\n         C                        G\n   Je to barva, kterou mám prostě rád\n            F       C        G\n   Modrá je dobrá - už je to tak\n\n  G         D      C        D\n3. Modrá je Raketa, ta moje holka\n  G         D           C       D\n   Modrá je vzpomínka na Mikiho Volka\n  G      D   C          D\n   Velká rána je modrej přeliv\n         F   C           G\n   Modrý oko má i černej šerif\n\n        C                              G\nR: Jako nálada, když zahrajou poslední kus\n            F       C     F      G\n   Modrá je naděje, láska i moje blues\n         C                        G\n   Je to barva, kterou mám prostě rád\n            F       C        G\n   Modrá je dobrá - už je to tak\n\nSOLO - KLAVÍR   C, G, F, C, F, G, C, G, F, C, G\n        C                              G\nR: Jako nálada, když zahrajou poslední kus\n            F       C     F      G\n   Modrá je naděje, láska i moje blues\n         C                        G\n   Je to barva, kterou mám prostě rád\n            F----F               C-G\n   Modrá je dobrá - už je to tak",
+      "sourceUrl": "https://pisnicky-akordy.cz/zluty-pes/modra",
+      "likedF": true,
+      "likedJ": false,
+      "updatedAt": "2026-12-31T09:57:26.770Z"
     }
   ]
 }
