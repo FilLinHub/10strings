@@ -1,6 +1,6 @@
 {
   "app": "10strings",
-  "updatedAt": "2026-12-31T09:57:27.165Z",
+  "updatedAt": "2026-12-31T09:57:34.692Z",
   "songs": [
     {
       "id": "song-nirvana-where-did-you-sleep",
@@ -19,9 +19,9 @@
       "title": "Tam na poli",
       "capo": "",
       "likedF": true,
-      "likedJ": true,
+      "likedJ": false,
       "sourceUrl": "https://pisnicky-akordy.cz/priessnitz/tam-na-poli",
-      "updatedAt": "2026-12-31T09:05:00Z",
+      "updatedAt": "2026-12-31T09:57:34.292Z",
       "content": "Sloka 1:\nAmi                  C\nTam na poli za vesnicí\nG                    Ami\nstojí strom a nemá stín\nAmi                  C\nkdo pod ním spí, ten neuvidí\nG                    Ami\njak padá mlha do dolin\n\nRefrén:\nF          C\nA vítr fouká ze strnišť\nG              Ami\nodnáší hlasy do ticha\nF          C\nzůstaň tu se mnou ještě chvíli\nE7             Ami\nnež noc se rána nedočká"
     },
     {
