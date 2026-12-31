@@ -1,6 +1,6 @@
 {
   "app": "10strings",
-  "updatedAt": "2026-12-31T10:12:55.172Z",
+  "updatedAt": "2026-12-31T11:14:52.895Z",
   "songs": [
     {
       "id": "song-nirvana-where-did-you-sleep",
@@ -23,17 +23,6 @@
       "sourceUrl": "https://pisnicky-akordy.cz/priessnitz/tam-na-poli",
       "updatedAt": "2026-12-31T09:57:34.292Z",
       "content": "Sloka 1:\nAmi                  C\nTam na poli za vesnicí\nG                    Ami\nstojí strom a nemá stín\nAmi                  C\nkdo pod ním spí, ten neuvidí\nG                    Ami\njak padá mlha do dolin\n\nRefrén:\nF          C\nA vítr fouká ze strnišť\nG              Ami\nodnáší hlasy do ticha\nF          C\nzůstaň tu se mnou ještě chvíli\nE7             Ami\nnež noc se rána nedočká"
-    },
-    {
-      "id": "song-skoumal-kolik-je-na-svete",
-      "artist": "Petr Skoumal",
-      "title": "Kolik je na světě",
-      "capo": "",
-      "likedF": true,
-      "likedJ": false,
-      "sourceUrl": "https://pisnicky-akordy.cz/petr-skoumal/kolik-je-na-svete",
-      "updatedAt": "2026-12-31T09:10:00Z",
-      "content": "Sloka 1:\nC                 F        C\nKolik je na světě moří a řek\nAmi               Dmi      G\nkolik je na světě všelijakých cest\nC                 F        C\nkolik je na světě polních pěšinek\nAmi      Dmi      G7       C\nkterými jsme ještě nestihli projít\n\nRefrén:\nF        G        C        Ami\nA kolik oken se večer rozsvítí\nDmi      G7       C        C7\nkdyž slunce zapadne za obzor\nF        G        Emi      Ami\nv jednom z nich čekáš právě ty\nDmi               G7       C\naž vítr zavře za dnem závoru"
     },
     {
       "id": "song-scorpions-wind-of-change",
