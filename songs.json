@@ -1,6 +1,6 @@
 {
   "app": "10strings",
-  "updatedAt": "2026-12-31T10:11:27.657Z",
+  "updatedAt": "2026-12-31T10:12:55.172Z",
   "songs": [
     {
       "id": "song-nirvana-where-did-you-sleep",
@@ -78,6 +78,17 @@
       "likedF": true,
       "likedJ": false,
       "updatedAt": "2026-12-31T10:11:27.265Z"
+    },
+    {
+      "id": "song-1798711974789-pn65",
+      "title": "Variace na renesanční téma",
+      "artist": "Vladimír Mišík",
+      "capo": "",
+      "content": "Am, F, G, Am,\n    6x\n\n   Am            F          G              Am\n1. Láska je jako večernice, plující černou oblohou.\n                      F      G                       Am\n   Zavřete dveře na petlice, zhasněte v domě všechny svíce.\n                    F     G                Am\n   A opevněte svoje těla, Vy, kterým srdce zkameněla.\n\n C, Cmaj7, Am, F, D, Dm, Em, Am\n\n   Am            F           G              Am\n2. Láska je jako krásná loď, která ztratila kapitána.\n                 F             G                Am\n   Námořníkům se třesou ruce a bojí se, co bude z rána.\n                        F           G            Am\n   Láska je jako bolest z probuzení a horké ruce hvězd,\n                        F     G             Am\n /: které Ti oknem do vězení, květiny sypou ze svatebních cest. :/\n\n C, Cmaj7, Am, C, D, Dm, Em, Am\n\n   Am            F          G              Am\n3. Láska je jako večernice, plující černou oblohou.\n                   F          G               Am\n /: Náš život hoří jako svíce a mrtví milovat nemohou. :/\n\n C, Cmaj7, Am, C, D, Dm, Em, Am",
+      "sourceUrl": "",
+      "likedF": true,
+      "likedJ": false,
+      "updatedAt": "2026-12-31T10:12:54.789Z"
     }
   ]
 }
