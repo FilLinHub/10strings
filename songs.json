@@ -1,0 +1,50 @@
+{
+  "app": "10strings",
+  "updatedAt": "2026-12-31T09:41:29.540Z",
+  "songs": [
+    {
+      "id": "song-nirvana-where-did-you-sleep",
+      "artist": "Nirvana",
+      "title": "Where Did You Sleep Last Night",
+      "capo": "",
+      "likedF": true,
+      "likedJ": true,
+      "sourceUrl": "https://pisnicky-akordy.cz/nirvana/where-did-you-sleep-last-night",
+      "updatedAt": "2026-12-31T09:00:00Z",
+      "content": "Intro:\nE   A   G   H7\nE   A   G   H7\n\nVerse 1:\nE                A          G        H7\nMy girl, my girl, don't lie to me\nE                 A        G     H7\nTell me where did you sleep last night\nE                A        G          H7\nIn the pines, in the pines, where the sun don't ever shine\nE                A         G      H7\nI would shiver the whole night through\n\nVerse 2:\nE                A         G         H7\nMy girl, my girl, where will you go\nE                A          G     H7\nI'm going where the cold wind blows\nE                A        G          H7\nIn the pines, in the pines, where the sun don't ever shine\nE                A         G      H7\nI would shiver the whole night through\n\nBridge:\nE                  A            G              H7\nHer husband, was a hard working man\nE             A            G     H7\nJust about a mile from here\nE                A         G               H7\nHis head was found in a driving wheel\nE                 A         G      H7\nBut his body never was found\n\nOutro:\nE                A          G        H7\nMy girl, my girl, don't lie to me\nE                 A        G     H7     E\nTell me where did you sleep last night"
+    },
+    {
+      "id": "song-priessnitz-tam-na-poli",
+      "artist": "Priessnitz",
+      "title": "Tam na poli",
+      "capo": "",
+      "likedF": true,
+      "likedJ": true,
+      "sourceUrl": "https://pisnicky-akordy.cz/priessnitz/tam-na-poli",
+      "updatedAt": "2026-12-31T09:05:00Z",
+      "content": "Sloka 1:\nAmi                  C\nTam na poli za vesnicí\nG                    Ami\nstojí strom a nemá stín\nAmi                  C\nkdo pod ním spí, ten neuvidí\nG                    Ami\njak padá mlha do dolin\n\nRefrén:\nF          C\nA vítr fouká ze strnišť\nG              Ami\nodnáší hlasy do ticha\nF          C\nzůstaň tu se mnou ještě chvíli\nE7             Ami\nnež noc se rána nedočká"
+    },
+    {
+      "id": "song-skoumal-kolik-je-na-svete",
+      "artist": "Petr Skoumal",
+      "title": "Kolik je na světě",
+      "capo": "",
+      "likedF": true,
+      "likedJ": false,
+      "sourceUrl": "https://pisnicky-akordy.cz/petr-skoumal/kolik-je-na-svete",
+      "updatedAt": "2026-12-31T09:10:00Z",
+      "content": "Sloka 1:\nC                 F        C\nKolik je na světě moří a řek\nAmi               Dmi      G\nkolik je na světě všelijakých cest\nC                 F        C\nkolik je na světě polních pěšinek\nAmi      Dmi      G7       C\nkterými jsme ještě nestihli projít\n\nRefrén:\nF        G        C        Ami\nA kolik oken se večer rozsvítí\nDmi      G7       C        C7\nkdyž slunce zapadne za obzor\nF        G        Emi      Ami\nv jednom z nich čekáš právě ty\nDmi               G7       C\naž vítr zavře za dnem závoru"
+    },
+    {
+      "id": "song-scorpions-wind-of-change",
+      "artist": "Scorpions",
+      "title": "Wind of Change",
+      "capo": "",
+      "likedF": false,
+      "likedJ": true,
+      "sourceUrl": "https://tabs.ultimate-guitar.com/tab/scorpions/wind-of-change-ukulele-1270993",
+      "updatedAt": "2026-12-31T09:15:00Z",
+      "content": "Intro:\nF   Dmi   F   Dmi   Ami   Dmi   G\n\nVerse 1:\nC                  Dmi\nI follow the Moskva, down to Gorky Park\n                    C      Dmi     Ami     G\nListening to the wind of change\nC                    Dmi\nAn August summer night, soldiers passing by\n                    C      Dmi     Ami     G\nListening to the wind of change\n\nChorus:\nC       G          Dmi           G\nTake me to the magic of the moment\n       C            G\nOn a glory night\n          Dmi              G              Ami\nWhere the children of tomorrow dream away\nF              G        C\nIn the wind of change"
+    }
+  ]
+}

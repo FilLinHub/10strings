@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta id="meta-theme-color" name="theme-color" content="#F6F3EC">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="10strings">
+    <title>10strings — Domácí zpěvník na 6 a 4 struny</title>
+
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="./icon.png">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="./icon.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playwrite+AU+VIC+Guides&family=Playwrite+AU+VIC:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS: ART CINEMA MEETS YOGA (WARM LINEN & CANDLELIGHT DUSK)
+           ===================================================================== */
+        :root {
+            --bg: #F6F3EC;
+            --surface: #EFECE4;
+            --surface-elevated: #FAF8F3;
+            --ink: #1F1E1B;
+            --ink-muted: #6C675C;
+            --ink-subtle: #9B9487;
+            --border: #DFD8CA;
+            --chord: #9A4B32;
+            --chord-bg: rgba(154, 75, 50, 0.09);
+            --heart-f: #3D5A6C;
+            --heart-j: #9A4B32;
+            --overlay: rgba(24, 22, 19, 0.44);
+            --font-display: 'Playwrite AU VIC Guides', 'Playwrite Australia Victoria Guides', cursive;
+        }
+
+        html.clean-headings {
+            --font-display: 'Playwrite AU VIC', cursive;
+        }
+
+        html.dusk {
+            --bg: #161513;
+            --surface: #201E1B;
+            --surface-elevated: #272420;
+            --ink: #EAE4D7;
+            --ink-muted: #9D9589;
+            --ink-subtle: #6E675D;
+            --border: #302C27;
+            --chord: #D89B6A;
+            --chord-bg: rgba(216, 155, 106, 0.14);
+            --heart-f: #7BA3BC;
+            --heart-j: #D89B6A;
+            --overlay: rgba(8, 7, 6, 0.74);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100dvh;
+            transition: background-color 0.28s ease, color 0.28s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Playwrite Australia Victoria Guides for 10strings brand & detail song title */
+        .font-display-guides {
+            font-family: var(--font-display);
+            font-weight: 400;
+            line-height: 1.55;
+        }
+
+        /* Montserrat for song lyrics, homepage song titles, and UI */
+        .font-montserrat {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Safe areas for iPhone 14 & 15 Dynamic Island and Home Indicator */
+        .pt-safe-top {
+            padding-top: max(0.85rem, env(safe-area-inset-top, 0.85rem));
+        }
+
+        .pb-safe-bottom {
+            padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 1.25rem));
+        }
+
+        .fab-safe-bottom {
+            bottom: calc(1.25rem + env(safe-area-inset-bottom, 0.5rem));
+        }
+
+        /* Prevent iOS Safari auto-zoom on input focus */
+        input, textarea, select {
+            font-size: 16px !important;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Hairline Borders */
+        .hairline-b { border-bottom: 1px solid var(--border); }
+        .hairline-t { border-top: 1px solid var(--border); }
+        .hairline-box { border: 1px solid var(--border); }
+
+        .pill-btn {
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--ink-muted);
+            transition: all 0.18s ease;
+        }
+        .pill-btn.active {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink);
+        }
+
+        /* =====================================================================
+           PROPORTIONAL CHORD-OVER-LYRIC PAIRING FOR MONTSERRAT
+           Pins every chord directly above its exact syllable at any font size!
+           ===================================================================== */
+        .lyric-row {
+            display: block;
+            line-height: 1.55;
+            margin-bottom: 0.35em;
+            word-wrap: break-word;
+        }
+
+        .lyric-row.has-chords {
+            margin-top: 0.45em;
+            margin-bottom: 0.45em;
+        }
+
+        .chord-pair {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: bottom;
+            justify-content: flex-end;
+            line-height: 1.28;
+        }
+
+        .chord-pair .chord-top {
+            color: var(--chord);
+            font-weight: 700;
+            font-size: 0.86em;
+            line-height: 1.2;
+            padding-right: 0.42em;
+            min-height: 1.2em;
+            white-space: pre;
+            letter-spacing: 0.01em;
+        }
+
+        .chord-pair .lyric-bot {
+            white-space: pre-wrap;
+            min-height: 1.3em;
+        }
+
+        .instrumental-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65em;
+            color: var(--chord);
+            font-weight: 700;
+            margin: 0.55em 0;
+            line-height: 1.45;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-top: 1.4em;
+            margin-bottom: 0.35em;
+            font-weight: 600;
+        }
+
+        /* Tactile Heart Buttons F & J */
+        .heart-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.32rem 0.6rem;
+            border-radius: 9999px;
+            border: 1px solid var(--border);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--ink-muted);
+            background: transparent;
+            transition: transform 0.14s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .heart-badge:active {
+            transform: scale(0.91);
+        }
+        .heart-badge.liked-f {
+            background-color: var(--heart-f);
+            border-color: var(--heart-f);
+            color: #FAF8F3;
+        }
+        html.dusk .heart-badge.liked-f {
+            color: #161513;
+        }
+        .heart-badge.liked-j {
+            background-color: var(--heart-j);
+            border-color: var(--heart-j);
+            color: #FAF8F3;
+        }
+        html.dusk .heart-badge.liked-j {
+            color: #161513;
+        }
+
+        /* Subtle scrollbars */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+
+        @keyframes sheetUp {
+            from { transform: translateY(24px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-sheet {
+            animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- TOP MINIMALIST HEADER                                                 -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 pt-safe-top hairline-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg) 90%, transparent);">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-3 pt-1 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="btn-back-list" type="button" onclick="window.closeSongReader()" class="hidden items-center gap-1.5 py-1.5 pr-3 text-sm font-medium cursor-pointer" style="color: var(--ink-muted);">
+                    <span class="text-lg leading-none">←</span>
+                    <span>Zpěvník</span>
+                </button>
+
+                <div id="brand-header" class="min-w-0">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <h1 class="font-display-guides text-xl sm:text-2xl tracking-normal">10strings</h1>
+                        <span id="sync-status-dot" onclick="window.openSettingsModal()" class="text-[11px] font-medium tracking-wide cursor-pointer truncate" style="color: var(--ink-muted);" title="Stav synchronizace s GitHubem">
+                            ○ Lokálně
+                        </span>
+                    </div>
+                    <p class="text-[11px] tracking-wide mt-0.5 truncate" style="color: var(--ink-muted);">
+                        Domácí zpěvník na 6 a 4 struny
+                    </p>
+                </div>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-header-add" type="button" onclick="window.openSongEditor()" class="px-3.5 py-2 rounded-full text-xs font-semibold tracking-wide cursor-pointer transition active:scale-95" style="background-color: var(--ink); color: var(--bg);">
+                    + Přidat píseň
+                </button>
+
+                <button id="btn-theme-toggle" type="button" onclick="window.toggleTheme()" aria-label="Přepnout Den a Šero" class="w-9 h-9 rounded-full hairline-box flex items-center justify-center text-sm cursor-pointer transition active:scale-95" style="background-color: var(--surface-elevated); color: var(--ink);">
+                    <span id="theme-icon">☾</span>
+                </button>
+
+                <button type="button" onclick="window.openSettingsModal()" aria-label="Nastavení a GitHub" class="w-9 h-9 rounded-full hairline-box flex items-center justify-center text-sm cursor-pointer transition active:scale-95" style="background-color: var(--surface-elevated); color: var(--ink-muted);">
+                    ⚙
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN VIEW 1: HOMEPAGE SONG LIST (MONTSERRAT), SEARCH & F/J FILTERS    -->
+    <!-- ===================================================================== -->
+    <main id="view-library" class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-4 pb-safe-bottom">
+
+        <!-- Instant Search Input -->
+        <div class="relative mb-3.5">
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--ink-subtle);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+            </svg>
+            <input id="search-input" type="text" oninput="window.renderLibrary()" placeholder="Hledat píseň, interpreta nebo slova…"
+                class="w-full h-11 pl-10 pr-9 rounded-2xl hairline-box focus:outline-none transition"
+                style="background-color: var(--surface-elevated); color: var(--ink);">
+            <button id="search-clear-btn" type="button" onclick="window.clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full items-center justify-center text-xs cursor-pointer" style="color: var(--ink-muted);">
+                ✕
+            </button>
+        </div>
+
+        <!-- Filter Pills (Vše / ♥ F / ♥ J / ♥ F+J Společné) & Sort Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 hairline-b">
+            <div class="flex items-center gap-1.5 overflow-x-auto">
+                <button type="button" onclick="window.setLikeFilter('ALL')" data-like-filter="ALL" class="pill-btn active px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">
+                    Vše <span id="count-all" class="opacity-65 ml-0.5">0</span>
+                </button>
+                <button type="button" onclick="window.setLikeFilter('F')" data-like-filter="F" class="pill-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">
+                    ♥ F
+                </button>
+                <button type="button" onclick="window.setLikeFilter('J')" data-like-filter="J" class="pill-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">
+                    ♥ J
+                </button>
+                <button type="button" onclick="window.setLikeFilter('BOTH')" data-like-filter="BOTH" class="pill-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">
+                    ♥ F+J Společné
+                </button>
+            </div>
+
+            <!-- Sort Order Toggle -->
+            <div class="flex items-center rounded-full hairline-box p-0.5 text-xs" style="background-color: var(--surface);">
+                <button type="button" id="sort-artist-btn" onclick="window.setSortBy('ARTIST')" class="px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
+                    Interpret
+                </button>
+                <button type="button" id="sort-title-btn" onclick="window.setSortBy('TITLE')" class="px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
+                    Název (A–Z)
+                </button>
+            </div>
+        </div>
+
+        <!-- Song List Container -->
+        <div id="songs-container" class="mt-2"></div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN VIEW 2: SONG DETAIL READER (PLAYWRITE TITLE + MONTSERRAT SHEET)  -->
+    <!-- ===================================================================== -->
+    <section id="view-reader" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-4 pb-safe-bottom">
+
+        <!-- Song Header -->
+        <div class="pb-4 hairline-b">
+            <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                    <div id="reader-artist" class="text-xs uppercase tracking-[0.16em] font-semibold mb-1.5" style="color: var(--ink-muted);"></div>
+                    <h2 id="reader-title" class="font-display-guides text-2xl sm:text-3xl py-1 break-words"></h2>
+                </div>
+                <div id="reader-likes" class="flex items-center gap-1.5 shrink-0 pt-1"></div>
+            </div>
+
+            <!-- Wake Lock Indicator + Capo/Note + Edit/Delete -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+                <div class="flex items-center gap-2 flex-wrap text-xs" style="color: var(--ink-muted);">
+                    <span id="wakelock-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full" style="background-color: var(--surface);">
+                        <span id="wakelock-dot" class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                        <span id="wakelock-text">Displej nezhasne</span>
+                    </span>
+                    <span id="reader-capo-badge" class="hidden px-2.5 py-1 rounded-full hairline-box text-[11px] font-medium"></span>
+                    <a id="reader-source-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden underline underline-offset-4 opacity-75 hover:opacity-100">
+                        zdroj ↗
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="window.editCurrentSong()" class="text-xs font-medium px-3 py-1 rounded-full hairline-box cursor-pointer" style="color: var(--ink-muted);">
+                        Upravit
+                    </button>
+                    <button type="button" onclick="window.confirmDeleteCurrentSong()" class="text-xs font-medium px-3 py-1 rounded-full hairline-box cursor-pointer" style="color: var(--chord);">
+                        Smazat
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compact Musician Toolbar: Transpose, Auto-Scroll, Font Size -->
+        <div class="sticky top-[57px] z-20 py-2.5 hairline-b flex flex-wrap items-center justify-between gap-2 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg) 92%, transparent);">
+            <!-- Transposition -->
+            <div class="flex items-center gap-1 rounded-full hairline-box px-1.5 py-1" style="background-color: var(--surface-elevated);">
+                <span class="text-[11px] font-medium pl-1.5 pr-1" style="color: var(--ink-muted);">Tónina</span>
+                <button type="button" onclick="window.transposeCurrent(-1)" class="w-7 h-7 rounded-full hairline-box flex items-center justify-center text-xs font-semibold cursor-pointer active:scale-90">−</button>
+                <button type="button" id="transpose-badge" onclick="window.resetTranspose()" class="min-w-[34px] text-center text-xs font-bold cursor-pointer" style="color: var(--chord);" title="Vrátit do původní tóniny">0</button>
+                <button type="button" onclick="window.transposeCurrent(1)" class="w-7 h-7 rounded-full hairline-box flex items-center justify-center text-xs font-semibold cursor-pointer active:scale-90">+</button>
+            </div>
+
+            <!-- Gentle Auto-Scroll -->
+            <div class="flex items-center gap-1 rounded-full hairline-box px-1.5 py-1" style="background-color: var(--surface-elevated);">
+                <button type="button" id="autoscroll-btn" onclick="window.toggleAutoScroll()" class="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition">
+                    ▶ Auto-scroll
+                </button>
+                <button type="button" id="autoscroll-speed-btn" onclick="window.cycleScrollSpeed()" class="px-2 py-1 rounded-full text-[11px] font-semibold cursor-pointer" style="color: var(--ink-muted);">
+                    1×
+                </button>
+            </div>
+
+            <!-- Font Size -->
+            <div class="flex items-center gap-1 rounded-full hairline-box px-1.5 py-1" style="background-color: var(--surface-elevated);">
+                <button type="button" onclick="window.changeFontSize(-1)" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium cursor-pointer" style="color: var(--ink-muted);">A−</button>
+                <button type="button" onclick="window.changeFontSize(1)" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold cursor-pointer">A+</button>
+            </div>
+        </div>
+
+        <!-- Quick summary strip of chords in this song -->
+        <div id="reader-chord-strip" onclick="window.openChordModal()" class="mt-3.5 px-3.5 py-2.5 rounded-2xl hairline-box flex items-center justify-between gap-2 cursor-pointer transition" style="background-color: var(--surface);">
+            <div class="flex items-center gap-2 flex-wrap text-xs">
+                <span class="font-medium" style="color: var(--ink-muted);">Akordy v této písni:</span>
+                <div id="reader-chord-pills" class="flex items-center gap-1.5 flex-wrap font-bold" style="color: var(--chord);"></div>
+            </div>
+            <span class="text-[11px] font-medium shrink-0" style="color: var(--ink-muted);">hmaty →</span>
+        </div>
+
+        <!-- Rendered Chord & Lyric Sheet in Montserrat -->
+        <article id="reader-sheet" class="font-montserrat mt-5 select-text" style="font-size: 16px;"></article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING BOTTOM-RIGHT CHORD REFERENCE BUTTON (UKULELE & GUITAR)       -->
+    <!-- ===================================================================== -->
+    <button id="fab-chords" type="button" onclick="window.openChordModal()" aria-label="Ukázka akordů pro ukulele a kytaru"
+        class="fixed right-4 sm:right-6 fab-safe-bottom z-40 rounded-full shadow-lg flex items-center justify-center cursor-pointer transition active:scale-90"
+        style="width: 54px; height: 54px; background-color: var(--ink); color: var(--bg); box-shadow: 0 10px 28px rgba(0,0,0,0.2);">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="5" y="4" width="14" height="16" rx="1.5"></rect>
+            <line x1="5" y1="6.2" x2="19" y2="6.2" stroke-width="2.4"></line>
+            <line x1="9.6" y1="4" x2="9.6" y2="20"></line>
+            <line x1="14.3" y1="4" x2="14.3" y2="20"></line>
+            <line x1="5" y1="11" x2="19" y2="11"></line>
+            <line x1="5" y1="15.5" x2="19" y2="15.5"></line>
+            <circle cx="14.3" cy="8.7" r="1.6" fill="currentColor" stroke="none"></circle>
+            <circle cx="9.6" cy="13.2" r="1.6" fill="currentColor" stroke="none"></circle>
+        </svg>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: STRUCTURED CHORD DIRECTORY (UKULELE + GUITAR + SIDE-BY-SIDE) -->
+    <!-- ===================================================================== -->
+    <div id="modal-chords" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" style="background-color: var(--overlay);" onclick="if(event.target===this) window.closeModal('modal-chords')">
+        <div class="animate-sheet w-full max-w-2xl max-h-[88dvh] rounded-t-3xl sm:rounded-3xl hairline-box flex flex-col overflow-hidden" style="background-color: var(--bg);">
+            <div class="px-5 pt-4 pb-3 hairline-b flex flex-col gap-3" style="background-color: var(--surface-elevated);">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold leading-tight">Přehled akordů</h3>
+                        <p class="text-xs mt-0.5" style="color: var(--ink-muted);">Filip — Ukulele (G·C·E·A) &amp; Jarunka — Kytara (E·A·D·G·H·E)</p>
+                    </div>
+                    <button type="button" onclick="window.closeModal('modal-chords')" class="w-9 h-9 rounded-full hairline-box flex items-center justify-center text-sm cursor-pointer">✕</button>
+                </div>
+
+                <!-- 3-Way Instrument Switcher -->
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl hairline-box text-xs font-semibold" style="background-color: var(--surface);">
+                    <button type="button" id="inst-uku" onclick="window.setChordInstrument('UKU')" class="py-2 px-1 rounded-xl cursor-pointer transition truncate">
+                        Ukulele (G·C·E·A)
+                    </button>
+                    <button type="button" id="inst-git" onclick="window.setChordInstrument('GIT')" class="py-2 px-1 rounded-xl cursor-pointer transition truncate">
+                        Kytara (E·A·D·G·H·E)
+                    </button>
+                    <button type="button" id="inst-both" onclick="window.setChordInstrument('BOTH')" class="py-2 px-1 rounded-xl cursor-pointer transition truncate">
+                        Oba vedle sebe
+                    </button>
+                </div>
+            </div>
+
+            <div id="chord-directory-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-6 pb-10"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: SAFE CLOUDFLARE-PROOF URL + 1-TAP CLIPBOARD SONG IMPORTER    -->
+    <!-- ===================================================================== -->
+    <div id="modal-editor" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" style="background-color: var(--overlay);" onclick="if(event.target===this) window.closeModal('modal-editor')">
+        <div class="animate-sheet w-full max-w-2xl max-h-[92dvh] rounded-t-3xl sm:rounded-3xl hairline-box flex flex-col overflow-hidden" style="background-color: var(--bg);">
+            <div class="px-5 py-4 hairline-b flex items-center justify-between" style="background-color: var(--surface-elevated);">
+                <h3 id="editor-heading" class="text-lg font-bold">Přidat píseň</h3>
+                <button type="button" onclick="window.closeModal('modal-editor')" class="w-9 h-9 rounded-full hairline-box flex items-center justify-center text-sm cursor-pointer">✕</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 pb-10">
+                <input type="hidden" id="edit-song-id" value="">
+
+                <!-- Safe 2-Step iPhone URL + Clipboard Importer (Zero Cloudflare block, zero external proxies!) -->
+                <div class="p-3.5 rounded-2xl hairline-box space-y-2.5" style="background-color: var(--surface);">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <label class="text-xs font-semibold">Vložit z odkazu (bez blokace Cloudflare)</label>
+                        <span class="text-[11px]" style="color: var(--ink-muted);">pisnicky-akordy.cz, Ultimate Guitar…</span>
+                    </div>
+
+                    <input id="import-url-input" type="url" oninput="window.handleUrlSlugParse(this.value)"
+                        placeholder="https://pisnicky-akordy.cz/nirvana/where-did-you-sleep-last-night"
+                        class="w-full h-11 px-3.5 rounded-xl hairline-box focus:outline-none"
+                        style="background-color: var(--surface-elevated); color: var(--ink);">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" onclick="window.openSourceUrlInBrowser()"
+                            class="h-10 px-3 rounded-xl hairline-box text-xs font-semibold cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5"
+                            style="background-color: var(--surface-elevated); color: var(--ink);">
+                            <span>1. Otevřít odkaz v prohlížeči ↗</span>
+                        </button>
+                        <button type="button" onclick="window.pasteAndCleanFromClipboard()"
+                            class="h-10 px-3 rounded-xl text-xs font-semibold cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5"
+                            style="background-color: var(--ink); color: var(--bg);">
+                            <span>2. Vložit zkopírovaný text ze schránky</span>
+                        </button>
+                    </div>
+                    <p id="import-status-msg" class="text-[11px] leading-relaxed" style="color: var(--ink-muted);">
+                        Vlož URL (automaticky vyplní interpreta a název), otevři stránku v Safari, zkopíruj text s akordy a klepni na krok 2.
+                    </p>
+                </div>
+
+                <!-- Artist, Title & Optional Capo/Note -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-5">
+                        <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">Interpret</label>
+                        <input id="edit-artist" type="text" placeholder="např. Nirvana"
+                            class="w-full h-11 px-3.5 rounded-xl hairline-box focus:outline-none"
+                            style="background-color: var(--surface-elevated); color: var(--ink);">
+                    </div>
+                    <div class="sm:col-span-5">
+                        <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">Název písně</label>
+                        <input id="edit-title" type="text" placeholder="např. Where Did You Sleep Last Night"
+                            class="w-full h-11 px-3.5 rounded-xl hairline-box focus:outline-none"
+                            style="background-color: var(--surface-elevated); color: var(--ink);">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">Capo / pozn.</label>
+                        <input id="edit-capo" type="text" placeholder="Capo 2"
+                            class="w-full h-11 px-3 rounded-xl hairline-box focus:outline-none"
+                            style="background-color: var(--surface-elevated); color: var(--ink);">
+                    </div>
+                </div>
+
+                <!-- Lyrics & Chords Textarea + Live Alignment Preview -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-xs font-medium" style="color: var(--ink-muted);">Text a akordy (řádky akordů nad slovy nebo [Ami] v textu)</label>
+                        <button type="button" onclick="window.cleanPastedContent()" class="text-xs font-semibold underline underline-offset-4 cursor-pointer" style="color: var(--chord);">
+                            Vyčistit reklamy a zarovnat
+                        </button>
+                    </div>
+                    <textarea id="edit-content" rows="9" oninput="window.updateEditorLivePreview()"
+                        placeholder="E                A          G        H7&#10;My girl, my girl, don't lie to me..."
+                        class="w-full p-3.5 rounded-2xl hairline-box text-sm leading-relaxed focus:outline-none font-mono"
+                        style="background-color: var(--surface-elevated); color: var(--ink);"></textarea>
+                </div>
+
+                <!-- Live Aligned Preview in Montserrat -->
+                <div id="editor-preview-wrap" class="hidden p-3.5 rounded-2xl hairline-box space-y-2" style="background-color: var(--surface);">
+                    <div class="text-[11px] uppercase tracking-wider font-semibold" style="color: var(--ink-muted);">Živý náhled zarovnání akordů (Montserrat)</div>
+                    <div id="editor-live-preview" class="font-montserrat text-sm max-h-44 overflow-y-auto pt-1"></div>
+                </div>
+
+                <!-- Likes F & J + Save / Delete -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs" style="color: var(--ink-muted);">Srdíčka:</span>
+                        <button type="button" id="edit-like-f" onclick="window.toggleEditorLike('F')" class="heart-badge">♥ F</button>
+                        <button type="button" id="edit-like-j" onclick="window.toggleEditorLike('J')" class="heart-badge">♥ J</button>
+                    </div>
+
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" id="btn-delete-song" onclick="window.deleteSongFromEditor()" class="hidden px-4 py-2.5 rounded-full text-xs font-semibold hairline-box cursor-pointer" style="color: var(--chord);">
+                            Smazat
+                        </button>
+                        <button type="button" onclick="window.saveSongFromEditor()" class="px-6 py-2.5 rounded-full text-xs font-semibold tracking-wide cursor-pointer transition active:scale-95" style="background-color: var(--ink); color: var(--bg);">
+                            Uložit píseň
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: SETTINGS, HEADING GUIDES TOGGLE & GITHUB `songs.json` SYNC   -->
+    <!-- ===================================================================== -->
+    <div id="modal-settings" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" style="background-color: var(--overlay);" onclick="if(event.target===this) window.closeModal('modal-settings')">
+        <div class="animate-sheet w-full max-w-lg max-h-[90dvh] rounded-t-3xl sm:rounded-3xl hairline-box flex flex-col overflow-hidden" style="background-color: var(--bg);">
+            <div class="px-5 py-4 hairline-b flex items-center justify-between" style="background-color: var(--surface-elevated);">
+                <div>
+                    <h3 class="text-lg font-bold">Nastavení &amp; GitHub</h3>
+                    <p class="text-xs" style="color: var(--ink-muted);">Sdílení mezi Filipem a Jarunkou přes <code>songs.json</code></p>
+                </div>
+                <button type="button" onclick="window.closeModal('modal-settings')" class="w-9 h-9 rounded-full hairline-box flex items-center justify-center text-sm cursor-pointer">✕</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5 pb-10">
+                <!-- Typography Guides Toggle -->
+                <div class="p-3.5 rounded-2xl hairline-box flex items-center justify-between gap-3" style="background-color: var(--surface-elevated);">
+                    <div>
+                        <div class="text-xs font-semibold">Pomocné linky v nadpisech (Guides)</div>
+                        <div class="text-[11px] mt-0.5" style="color: var(--ink-muted);">Zapnuto: <em>Playwrite Australia Victoria Guides</em> • Vypnuto: čisté bez linek</div>
+                    </div>
+                    <button id="btn-guides-toggle" type="button" onclick="window.toggleHeadingGuides()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition">
+                        Zapnuto
+                    </button>
+                </div>
+
+                <!-- GitHub Repo Connection -->
+                <div class="space-y-3">
+                    <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">GitHub synchronizace (api.github.com)</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">GitHub uživatel</label>
+                            <input id="gh-owner" type="text" placeholder="filip-kina"
+                                class="w-full h-10 px-3 rounded-xl hairline-box focus:outline-none"
+                                style="background-color: var(--surface-elevated); color: var(--ink);">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">Repozitář</label>
+                            <input id="gh-repo" type="text" placeholder="10strings" value="10strings"
+                                class="w-full h-10 px-3 rounded-xl hairline-box focus:outline-none"
+                                style="background-color: var(--surface-elevated); color: var(--ink);">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">Branch</label>
+                            <input id="gh-branch" type="text" placeholder="main" value="main"
+                                class="w-full h-10 px-3 rounded-xl hairline-box focus:outline-none"
+                                style="background-color: var(--surface-elevated); color: var(--ink);">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">GitHub Fine-grained Token (uložen pouze v tomto iPhonu)</label>
+                        <input id="gh-token" type="password" placeholder="github_pat_..."
+                            class="w-full h-10 px-3 rounded-xl hairline-box focus:outline-none"
+                            style="background-color: var(--surface-elevated); color: var(--ink);">
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="window.saveAndSyncGitHub()" class="flex-1 py-2.5 px-4 rounded-full text-xs font-semibold cursor-pointer" style="background-color: var(--ink); color: var(--bg);">
+                            Synchronizovat teď
+                        </button>
+                        <button type="button" onclick="window.pullFromGitHub(true)" class="py-2.5 px-4 rounded-full text-xs font-semibold hairline-box cursor-pointer" style="color: var(--ink);">
+                            ↻ Stáhnout změny z GitHubu
+                        </button>
+                    </div>
+                    <p id="gh-sync-feedback" class="text-xs leading-relaxed" style="color: var(--ink-muted);"></p>
+                </div>
+
+                <!-- Downloadable PWA Files for GitHub Pages -->
+                <div class="pt-4 hairline-t space-y-2.5">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Soubory pro GitHub Pages</h4>
+                    <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+                        Stáhni a nahraj vedle <code>index.html</code> pro ikonku 6+4 strun na ploše iPhonu a výchozí soubor písní:
+                    </p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="window.downloadSongsJson()" class="py-2.5 px-2 rounded-xl hairline-box text-xs font-semibold cursor-pointer" style="background-color: var(--surface-elevated);">
+                            ↓ songs.json
+                        </button>
+                        <button type="button" onclick="window.downloadAppIcon()" class="py-2.5 px-2 rounded-xl hairline-box text-xs font-semibold cursor-pointer" style="background-color: var(--surface-elevated);">
+                            ↓ icon.png
+                        </button>
+                        <button type="button" onclick="window.downloadManifestJson()" class="py-2.5 px-2 rounded-xl hairline-box text-xs font-semibold cursor-pointer" style="background-color: var(--surface-elevated);">
+                            ↓ manifest.json
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manual JSON Import -->
+                <div class="pt-4 hairline-t flex items-center justify-between gap-3">
+                    <span class="text-xs" style="color: var(--ink-muted);">Ruční import souboru <code>songs.json</code>:</span>
+                    <label class="px-3.5 py-2 rounded-full hairline-box text-xs font-semibold cursor-pointer" style="background-color: var(--surface-elevated);">
+                        Vybrat soubor…
+                        <input type="file" accept=".json,application/json" class="hidden" onchange="window.importSongsJsonFile(this.files[0]); this.value='';">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRM DIALOG & CALM TOAST -->
+    <div id="modal-confirm" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" style="background-color: var(--overlay);">
+        <div class="w-full max-w-xs rounded-3xl hairline-box p-5 text-center space-y-4" style="background-color: var(--bg);">
+            <p id="confirm-message" class="text-sm leading-relaxed"></p>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="window.closeModal('modal-confirm')" class="py-2.5 rounded-full hairline-box text-xs font-semibold cursor-pointer">Zrušit</button>
+                <button type="button" id="confirm-ok-btn" class="py-2.5 rounded-full text-xs font-semibold cursor-pointer bg-red-700 text-white">Smazat</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-6 z-[70] pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+        <div class="px-4 py-2.5 rounded-full text-xs font-semibold shadow-lg" style="background-color: var(--ink); color: var(--bg);">
+            <span id="toast-text">Uloženo</span>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. PRELOADED STARTER SONGS (NIRVANA, PRIESSNITZ, SKOUMAL, SCORPIONS)
+        // =====================================================================
+        const STARTER_SONGS = [
+            {
+                id: 'song-nirvana-where-did-you-sleep',
+                artist: 'Nirvana',
+                title: 'Where Did You Sleep Last Night',
+                capo: '',
+                likedF: true,
+                likedJ: true,
+                sourceUrl: 'https://pisnicky-akordy.cz/nirvana/where-did-you-sleep-last-night',
+                updatedAt: '2026-12-31T09:00:00Z',
+                content: `Intro:
+E   A   G   H7
+E   A   G   H7
+
+Verse 1:
+E                A          G        H7
+My girl, my girl, don't lie to me
+E                 A        G     H7
+Tell me where did you sleep last night
+E                A        G          H7
+In the pines, in the pines, where the sun don't ever shine
+E                A         G      H7
+I would shiver the whole night through
+
+Verse 2:
+E                A         G         H7
+My girl, my girl, where will you go
+E                A          G     H7
+I'm going where the cold wind blows
+E                A        G          H7
+In the pines, in the pines, where the sun don't ever shine
+E                A         G      H7
+I would shiver the whole night through
+
+Bridge:
+E                  A            G              H7
+Her husband, was a hard working man
+E             A            G     H7
+Just about a mile from here
+E                A         G               H7
+His head was found in a driving wheel
+E                 A         G      H7
+But his body never was found
+
+Outro:
+E                A          G        H7
+My girl, my girl, don't lie to me
+E                 A        G     H7     E
+Tell me where did you sleep last night`
+            },
+            {
+                id: 'song-priessnitz-tam-na-poli',
+                artist: 'Priessnitz',
+                title: 'Tam na poli',
+                capo: '',
+                likedF: true,
+                likedJ: true,
+                sourceUrl: 'https://pisnicky-akordy.cz/priessnitz/tam-na-poli',
+                updatedAt: '2026-12-31T09:05:00Z',
+                content: `Sloka 1:
+Ami                  C
+Tam na poli za vesnicí
+G                    Ami
+stojí strom a nemá stín
+Ami                  C
+kdo pod ním spí, ten neuvidí
+G                    Ami
+jak padá mlha do dolin
+
+Refrén:
+F          C
+A vítr fouká ze strnišť
+G              Ami
+odnáší hlasy do ticha
+F          C
+zůstaň tu se mnou ještě chvíli
+E7             Ami
+než noc se rána nedočká`
+            },
+            {
+                id: 'song-skoumal-kolik-je-na-svete',
+                artist: 'Petr Skoumal',
+                title: 'Kolik je na světě',
+                capo: '',
+                likedF: true,
+                likedJ: false,
+                sourceUrl: 'https://pisnicky-akordy.cz/petr-skoumal/kolik-je-na-svete',
+                updatedAt: '2026-12-31T09:10:00Z',
+                content: `Sloka 1:
+C                 F        C
+Kolik je na světě moří a řek
+Ami               Dmi      G
+kolik je na světě všelijakých cest
+C                 F        C
+kolik je na světě polních pěšinek
+Ami      Dmi      G7       C
+kterými jsme ještě nestihli projít
+
+Refrén:
+F        G        C        Ami
+A kolik oken se večer rozsvítí
+Dmi      G7       C        C7
+když slunce zapadne za obzor
+F        G        Emi      Ami
+v jednom z nich čekáš právě ty
+Dmi               G7       C
+až vítr zavře za dnem závoru`
+            },
+            {
+                id: 'song-scorpions-wind-of-change',
+                artist: 'Scorpions',
+                title: 'Wind of Change',
+                capo: '',
+                likedF: false,
+                likedJ: true,
+                sourceUrl: 'https://tabs.ultimate-guitar.com/tab/scorpions/wind-of-change-ukulele-1270993',
+                updatedAt: '2026-12-31T09:15:00Z',
+                content: `Intro:
+F   Dmi   F   Dmi   Ami   Dmi   G
+
+Verse 1:
+C                  Dmi
+I follow the Moskva, down to Gorky Park
+                    C      Dmi     Ami     G
+Listening to the wind of change
+C                    Dmi
+An August summer night, soldiers passing by
+                    C      Dmi     Ami     G
+Listening to the wind of change
+
+Chorus:
+C       G          Dmi           G
+Take me to the magic of the moment
+       C            G
+On a glory night
+          Dmi              G              Ami
+Where the children of tomorrow dream away
+F              G        C
+In the wind of change`
+            }
+        ];
+
+        // =====================================================================
+        // 2. STRUCTURED CHORD LIBRARY (UKULELE G·C·E·A & GUITAR E·A·D·G·H·E)
+        // =====================================================================
+        const CHORD_LIBRARY = {
+            // Dur
+            'C':     { group: 'Dur', uku: [0, 0, 0, 3], git: [-1, 3, 2, 0, 1, 0] },
+            'D':     { group: 'Dur', uku: [2, 2, 2, 0], git: [-1, -1, 0, 2, 3, 2] },
+            'E':     { group: 'Dur', uku: [4, 4, 4, 2], git: [0, 2, 2, 1, 0, 0] },
+            'F':     { group: 'Dur', uku: [2, 0, 1, 0], git: [1, 3, 3, 2, 1, 1], gitBarre: 1 },
+            'G':     { group: 'Dur', uku: [0, 2, 3, 2], git: [3, 2, 0, 0, 0, 3] },
+            'A':     { group: 'Dur', uku: [2, 1, 0, 0], git: [-1, 0, 2, 2, 2, 0] },
+            'H':     { group: 'Dur', uku: [4, 3, 2, 2], ukuBarre: 2, git: [-1, 2, 4, 4, 4, 2], gitBarre: 2 },
+            'B':     { group: 'Dur', uku: [3, 2, 1, 1], ukuBarre: 1, git: [-1, 1, 3, 3, 3, 1], gitBarre: 1 },
+            'F#':    { group: 'Dur', uku: [3, 1, 2, 1], ukuBarre: 1, git: [2, 4, 4, 3, 2, 2], gitBarre: 2 },
+            'C#':    { group: 'Dur', uku: [1, 1, 1, 4], ukuBarre: 1, git: [-1, 4, 6, 6, 6, 4], gitBarre: 4 },
+            'D#':    { group: 'Dur', uku: [0, 3, 3, 1], git: [-1, 6, 8, 8, 8, 6], gitBarre: 6 },
+            'G#':    { group: 'Dur', uku: [5, 3, 4, 3], ukuBarre: 3, git: [4, 6, 6, 5, 4, 4], gitBarre: 4 },
+
+            // Moll
+            'Emi':   { group: 'Moll', uku: [0, 4, 3, 2], git: [0, 2, 2, 0, 0, 0] },
+            'Ami':   { group: 'Moll', uku: [2, 0, 0, 0], git: [-1, 0, 2, 2, 1, 0] },
+            'Dmi':   { group: 'Moll', uku: [2, 2, 1, 0], git: [-1, -1, 0, 2, 3, 1] },
+            'Hmi':   { group: 'Moll', uku: [4, 2, 2, 2], ukuBarre: 2, git: [-1, 2, 4, 4, 3, 2], gitBarre: 2 },
+            'F#mi':  { group: 'Moll', uku: [2, 1, 2, 0], git: [2, 4, 4, 2, 2, 2], gitBarre: 2 },
+            'C#mi':  { group: 'Moll', uku: [1, 4, 4, 4], git: [-1, 4, 6, 6, 5, 4], gitBarre: 4 },
+            'Gmi':   { group: 'Moll', uku: [0, 2, 3, 1], git: [3, 5, 5, 3, 3, 3], gitBarre: 3 },
+            'Cmi':   { group: 'Moll', uku: [0, 3, 3, 3], git: [-1, 3, 5, 5, 4, 3], gitBarre: 3 },
+            'Fmi':   { group: 'Moll', uku: [1, 0, 1, 3], git: [1, 3, 3, 1, 1, 1], gitBarre: 1 },
+
+            // Sedmičkové & Ostatní
+            'C7':    { group: 'Sedmičkové & Ostatní', uku: [0, 0, 0, 1], git: [-1, 3, 2, 3, 1, 0] },
+            'D7':    { group: 'Sedmičkové & Ostatní', uku: [2, 2, 2, 3], ukuBarre: 2, git: [-1, -1, 0, 2, 1, 2] },
+            'E7':    { group: 'Sedmičkové & Ostatní', uku: [1, 2, 0, 2], git: [0, 2, 0, 1, 0, 0] },
+            'G7':    { group: 'Sedmičkové & Ostatní', uku: [0, 2, 1, 2], git: [3, 2, 0, 0, 0, 1] },
+            'A7':    { group: 'Sedmičkové & Ostatní', uku: [0, 1, 0, 0], git: [-1, 0, 2, 0, 2, 0] },
+            'H7':    { group: 'Sedmičkové & Ostatní', uku: [2, 3, 2, 2], ukuBarre: 2, git: [-1, 2, 1, 2, 0, 2] },
+            'Fmaj7': { group: 'Sedmičkové & Ostatní', uku: [2, 4, 1, 3], git: [-1, -1, 3, 2, 1, 0] },
+            'Cmaj7': { group: 'Sedmičkové & Ostatní', uku: [0, 0, 0, 2], git: [-1, 3, 2, 0, 0, 0] },
+            'Amaj7': { group: 'Sedmičkové & Ostatní', uku: [1, 1, 0, 0], git: [-1, 0, 2, 1, 2, 0] },
+            'Dsus4': { group: 'Sedmičkové & Ostatní', uku: [2, 2, 3, 0], git: [-1, -1, 0, 2, 3, 3] },
+            'Asus2': { group: 'Sedmičkové & Ostatní', uku: [2, 4, 0, 2], git: [-1, 0, 2, 2, 0, 0] },
+            'Ami7':  { group: 'Sedmičkové & Ostatní', uku: [0, 0, 0, 0], git: [-1, 0, 2, 0, 1, 0] },
+            'Dmi7':  { group: 'Sedmičkové & Ostatní', uku: [2, 2, 1, 3], git: [-1, -1, 0, 2, 1, 1] },
+            'Emi7':  { group: 'Sedmičkové & Ostatní', uku: [0, 2, 0, 2], git: [0, 2, 0, 0, 0, 0] }
+        };
+
+        // =====================================================================
+        // 3. STATE & LOCAL PERSISTENCE
+        // =====================================================================
+        const STORAGE_SONGS = 'tenstrings_songs_v2';
+        const STORAGE_PREFS = 'tenstrings_prefs_v2';
+        const STORAGE_GH    = 'tenstrings_github_v2';
+
+        const state = {
+            songs: [],
+            sortBy: 'ARTIST',
+            likeFilter: 'ALL',
+            dusk: false,
+            showGuides: true,       // true = Playwrite Australia Victoria Guides, false = Playwrite AU VIC
+            chordInstrument: 'BOTH',
+            currentSongId: null,
+            transpose: 0,
+            fontSize: 16,
+            autoScrolling: false,
+            scrollSpeedIdx: 0,
+            editorLikedF: false,
+            editorLikedJ: false,
+            gh: { owner: '', repo: '10strings', branch: 'main', token: '', lastSha: '' }
+        };
+
+        function loadLocalState() {
+            try {
+                const rawPrefs = localStorage.getItem(STORAGE_PREFS);
+                if (rawPrefs) {
+                    const p = JSON.parse(rawPrefs);
+                    state.sortBy = p.sortBy || 'ARTIST';
+                    state.dusk = Boolean(p.dusk);
+                    state.showGuides = p.showGuides !== undefined ? Boolean(p.showGuides) : true;
+                    state.chordInstrument = p.chordInstrument || 'BOTH';
+                    state.fontSize = Math.min(24, Math.max(13, Number(p.fontSize) || 16));
+                }
+                const rawGh = localStorage.getItem(STORAGE_GH) || localStorage.getItem('tenstrings_github_v1');
+                if (rawGh) {
+                    const g = JSON.parse(rawGh);
+                    state.gh.owner = g.owner || '';
+                    state.gh.repo = g.repo || '10strings';
+                    state.gh.branch = g.branch || 'main';
+                    state.gh.token = g.token || '';
+                }
+                const rawSongs = localStorage.getItem(STORAGE_SONGS) || localStorage.getItem('tenstrings_songs_v1');
+                if (rawSongs) {
+                    const parsed = JSON.parse(rawSongs);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        state.songs = parsed;
+                        // Ensure Nirvana is available if upgrading from v1 starter set
+                        if (!state.songs.some(s => s.id === 'song-nirvana-where-did-you-sleep' || /where did you sleep/i.test(s.title))) {
+                            state.songs.unshift(JSON.parse(JSON.stringify(STARTER_SONGS[0])));
+                        }
+                        return;
+                    }
+                }
+            } catch (e) {}
+            state.songs = JSON.parse(JSON.stringify(STARTER_SONGS));
+        }
+
+        function saveSongsLocally() {
+            try { localStorage.setItem(STORAGE_SONGS, JSON.stringify(state.songs)); } catch (e) {}
+        }
+
+        function savePrefsLocally() {
+            try {
+                localStorage.setItem(STORAGE_PREFS, JSON.stringify({
+                    sortBy: state.sortBy,
+                    dusk: state.dusk,
+                    showGuides: state.showGuides,
+                    chordInstrument: state.chordInstrument,
+                    fontSize: state.fontSize
+                }));
+            } catch (e) {}
+        }
+
+        // =====================================================================
+        // 4. MINIMALIST 6 + 4 STRINGS ICON GENERATOR
+        // =====================================================================
+        const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="112" fill="#F6F3EC"/>
+            <rect x="22" y="22" width="468" height="468" rx="92" fill="none" stroke="#DFD8CA" stroke-width="4"/>
+            <g stroke="#1F1E1B" stroke-opacity="0.32" stroke-width="3">
+                <line x1="104" y1="74" x2="104" y2="438"/>
+                <line x1="126" y1="74" x2="126" y2="438"/>
+                <line x1="148" y1="74" x2="148" y2="438"/>
+                <line x1="170" y1="74" x2="170" y2="438"/>
+                <line x1="192" y1="74" x2="192" y2="438"/>
+                <line x1="214" y1="74" x2="214" y2="438"/>
+            </g>
+            <g stroke="#9A4B32" stroke-opacity="0.58" stroke-width="3.5">
+                <line x1="316" y1="74" x2="316" y2="438"/>
+                <line x1="346" y1="74" x2="346" y2="438"/>
+                <line x1="376" y1="74" x2="376" y2="438"/>
+                <line x1="406" y1="74" x2="406" y2="438"/>
+            </g>
+            <circle cx="256" cy="256" r="106" fill="#F6F3EC" stroke="#1F1E1B" stroke-width="4"/>
+            <text x="252" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="102" font-weight="500" fill="#1F1E1B" letter-spacing="-3">10</text>
+        </svg>`;
+
+        let generatedIconDataUrl = '';
+        function initAppIcon() {
+            const img = new Image();
+            const blob = new Blob([ICON_SVG], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                canvas.getContext('2d').drawImage(img, 0, 0, 512, 512);
+                URL.revokeObjectURL(url);
+                try {
+                    generatedIconDataUrl = canvas.toDataURL('image/png');
+                    document.getElementById('dynamic-favicon').href = generatedIconDataUrl;
+                    document.getElementById('dynamic-apple-icon').href = generatedIconDataUrl;
+                } catch (e) {}
+            };
+            img.src = url;
+        }
+
+        // =====================================================================
+        // 5. CZECH & INTERNATIONAL CHORD PARSER + SEMITONE TRANSPOSER
+        // =====================================================================
+        const CHROMATIC_CZ = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'B', 'H'];
+        const NOTE_TO_INDEX = {
+            'C': 0, 'C#': 1, 'Db': 1, 'Des': 1, 'Cis': 1,
+            'D': 2, 'D#': 3, 'Eb': 3, 'Es': 3, 'Dis': 3,
+            'E': 4, 'Fb': 4,
+            'F': 5, 'F#': 6, 'Gb': 6, 'Fis': 6, 'Ges': 6,
+            'G': 7, 'G#': 8, 'Ab': 8, 'Gis': 8, 'As': 8,
+            'A': 9, 'A#': 10, 'Bb': 10, 'B': 10, 'Hes': 10,
+            'H': 11, 'Cb': 11
+        };
+
+        const CHORD_TOKEN_REGEX = /^([A-H](?:#|b|is|es)?)(m|mi|min|maj7|maj|dim|aug|sus2|sus4|sus|add9|add|\+|°)?(\d+)?(\/[A-H](?:#|b|is|es)?)?$/;
+
+        function isChordToken(tok) {
+            const clean = String(tok || '').replace(/^[([{]+|[)\]},.;:]+$/g, '');
+            if (!clean || clean.length > 11) return false;
+            return CHORD_TOKEN_REGEX.test(clean);
+        }
+
+        function isSectionHeaderLine(trimmed) {
+            if (!trimmed) return false;
+            if (/^(sloka|refrén|refren|ref\.|bridge|intro|outro|mezihra|solo|verse|chorus|pre-chorus|interlude|coda)[^a-zA-Z0-9]*\d*:?$/i.test(trimmed)) {
+                return true;
+            }
+            if (/^\[[^\]]+\]$/.test(trimmed) && !isChordToken(trimmed.slice(1, -1).trim())) {
+                return true;
+            }
+            return false;
+        }
+
+        function isChordOnlyLine(line) {
+            const trimmed = String(line || '').trim();
+            if (!trimmed || isSectionHeaderLine(trimmed) || /:$/.test(trimmed)) return false;
+            const tokens = trimmed.split(/\s+/).filter(Boolean);
+            if (!tokens.length) return false;
+            const validCount = tokens.filter(t => isChordToken(t) || t === '|' || t === '/' || t === '-' || t === '–' || /^\d+[x×]$/i.test(t)).length;
+            const actualChords = tokens.filter(t => isChordToken(t)).length;
+            return actualChords > 0 && validCount === tokens.length;
+        }
+
+        function normalizeChordForLookup(rawChord) {
+            const clean = String(rawChord || '').replace(/^[([{]+|[)\]},.;:]+$/g, '').split('/')[0];
+            const m = clean.match(/^([A-H](?:#|b|is|es)?)(m|mi|min|maj7|maj|dim|aug|sus2|sus4|sus|add9)?(\d+)?$/);
+            if (!m) return clean;
+            let [, root, qual = '', num = ''] = m;
+            const idx = NOTE_TO_INDEX[root];
+            if (idx !== undefined) root = CHROMATIC_CZ[idx];
+            if (qual === 'm' || qual === 'min') qual = 'mi';
+            return `${root}${qual}${num}`;
+        }
+
+        function transposeSingleChord(token, semitones) {
+            const prefixMatch = token.match(/^[([{]*/);
+            const suffixMatch = token.match(/[)\]},.;:]*$/);
+            const pre = prefixMatch ? prefixMatch[0] : '';
+            const suf = suffixMatch ? suffixMatch[0] : '';
+            const core = token.slice(pre.length, token.length - suf.length);
+
+            const m = core.match(CHORD_TOKEN_REGEX);
+            if (!m) return token;
+            let [, root, qual = '', num = '', bass = ''] = m;
+            const rIdx = NOTE_TO_INDEX[root];
+            if (rIdx === undefined) return token;
+
+            const newRoot = semitones ? CHROMATIC_CZ[(rIdx + (semitones % 12) + 12) % 12] : root;
+            if (qual === 'm' || qual === 'min') qual = 'mi';
+
+            let newBass = bass;
+            if (bass && semitones) {
+                const bNote = bass.slice(1);
+                const bIdx = NOTE_TO_INDEX[bNote];
+                newBass = bIdx !== undefined ? '/' + CHROMATIC_CZ[(bIdx + (semitones % 12) + 12) % 12] : bass;
+            }
+            return `${pre}${newRoot}${qual}${num}${newBass}${suf}`;
+        }
+
+        function extractUniqueChordsFromSong(content, semitones = 0) {
+            const found = [];
+            const seen = new Set();
+            const add = (tok) => {
+                const tr = transposeSingleChord(tok, semitones);
+                const normKey = normalizeChordForLookup(tr);
+                if (normKey && !seen.has(normKey)) {
+                    seen.add(normKey);
+                    found.push(normKey);
+                }
+            };
+
+            String(content || '').split('\n').forEach(line => {
+                const bracketMatches = line.match(/\[([^\]]+)\]/g);
+                if (bracketMatches) {
+                    bracketMatches.forEach(b => {
+                        const inner = b.slice(1, -1).trim();
+                        if (isChordToken(inner)) add(inner);
+                    });
+                } else if (isChordOnlyLine(line)) {
+                    line.trim().split(/\s+/).forEach(tok => {
+                        if (isChordToken(tok)) add(tok);
+                    });
+                }
+            });
+            return found;
+        }
+
+        // =====================================================================
+        // 6. PROPORTIONAL CHORD-OVER-LYRIC ALIGNER FOR MONTSERRAT
+        //    Pairs two-line chord+lyric blocks by character column index so
+        //    every chord stays locked directly above its exact syllable!
+        // =====================================================================
+        function esc(s) {
+            return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function pairChordLineWithLyricLine(chordLine, lyricLine, semitones) {
+            const chordPositions = [];
+            const rx = /\S+/g;
+            let match;
+            while ((match = rx.exec(chordLine)) !== null) {
+                const rawTok = match[0];
+                const label = isChordToken(rawTok) ? transposeSingleChord(rawTok, semitones) : rawTok;
+                chordPositions.push({ col: match.index, chord: label });
+            }
+
+            if (chordPositions.length === 0) {
+                return `<div class="lyric-row">${esc(lyricLine)}</div>`;
+            }
+
+            const maxCol = chordPositions[chordPositions.length - 1].col;
+            const paddedLyric = lyricLine.length < maxCol ? lyricLine.padEnd(maxCol, ' ') : lyricLine;
+            const pairs = [];
+
+            // Leading lyric text before the first chord column
+            if (chordPositions[0].col > 0) {
+                pairs.push({
+                    chord: '',
+                    lyric: paddedLyric.slice(0, chordPositions[0].col)
+                });
+            }
+
+            for (let i = 0; i < chordPositions.length; i++) {
+                const start = chordPositions[i].col;
+                const end = (i + 1 < chordPositions.length) ? chordPositions[i + 1].col : paddedLyric.length;
+                const slice = paddedLyric.slice(start, end);
+                pairs.push({
+                    chord: chordPositions[i].chord,
+                    lyric: slice || ' '
+                });
+            }
+
+            const spansHTML = pairs.map(p => `
+                <span class="chord-pair">
+                    <span class="chord-top">${p.chord ? esc(p.chord) : '&nbsp;'}</span>
+                    <span class="lyric-bot">${esc(p.lyric)}</span>
+                </span>`).join('');
+
+            return `<div class="lyric-row has-chords">${spansHTML}</div>`;
+        }
+
+        function renderInlineBracketLine(line, semitones) {
+            const parts = line.split(/(\[[^\]]+\][^\[]*)/g).filter(Boolean);
+            const html = parts.map(seg => {
+                const m = seg.match(/^\[([^\]]+)\](.*)$/);
+                if (!m) {
+                    return `<span class="chord-pair"><span class="chord-top">&nbsp;</span><span class="lyric-bot">${esc(seg)}</span></span>`;
+                }
+                const rawC = m[1].trim();
+                const tr = isChordToken(rawC) ? transposeSingleChord(rawC, semitones) : rawC;
+                const lyr = m[2] || ' ';
+                return `<span class="chord-pair"><span class="chord-top">${esc(tr)}</span><span class="lyric-bot">${esc(lyr)}</span></span>`;
+            }).join('');
+            return `<div class="lyric-row has-chords">${html}</div>`;
+        }
+
+        function renderSheetHTML(rawContent, semitones) {
+            const lines = String(rawContent || '').replace(/\r\n/g, '\n').replace(/\t/g, '    ').split('\n');
+            const out = [];
+            let i = 0;
+
+            while (i < lines.length) {
+                const line = lines[i];
+                const trimmed = line.trim();
+
+                if (!trimmed) {
+                    out.push(`<div class="h-3.5"></div>`);
+                    i++;
+                    continue;
+                }
+
+                if (isSectionHeaderLine(trimmed)) {
+                    const cleanTag = trimmed.replace(/^\[|\]$|:$/g, '');
+                    out.push(`<div class="section-tag">${esc(cleanTag)}</div>`);
+                    i++;
+                    continue;
+                }
+
+                if (/\[[^\]]+\]/.test(line)) {
+                    out.push(renderInlineBracketLine(line, semitones));
+                    i++;
+                    continue;
+                }
+
+                if (isChordOnlyLine(line)) {
+                    const nextLine = (i + 1 < lines.length) ? lines[i + 1] : '';
+                    const nextTrim = nextLine.trim();
+                    const nextIsLyric = nextTrim.length > 0 && !isChordOnlyLine(nextLine) && !isSectionHeaderLine(nextTrim) && !/\[[^\]]+\]/.test(nextLine);
+
+                    if (nextIsLyric) {
+                        out.push(pairChordLineWithLyricLine(line, nextLine, semitones));
+                        i += 2;
+                        continue;
+                    } else {
+                        // Pure instrumental chord row (e.g. Intro: E  A  G  H7)
+                        const tokens = trimmed.split(/\s+/).map(t => isChordToken(t) ? transposeSingleChord(t, semitones) : t);
+                        out.push(`<div class="instrumental-row">${tokens.map(t => `<span>${esc(t)}</span>`).join('')}</div>`);
+                        i++;
+                        continue;
+                    }
+                }
+
+                out.push(`<div class="lyric-row">${esc(line)}</div>`);
+                i++;
+            }
+
+            return out.join('');
+        }
+
+        // =====================================================================
+        // 7. SCREEN WAKE LOCK (IPHONE 14 & 15) + GENTLE AUTO-SCROLL
+        // =====================================================================
+        let wakeLockSentinel = null;
+
+        async function activateWakeLock() {
+            const dot = document.getElementById('wakelock-dot');
+            const txt = document.getElementById('wakelock-text');
+            if ('wakeLock' in navigator) {
+                try {
+                    wakeLockSentinel = await navigator.wakeLock.request('screen');
+                    dot.style.backgroundColor = '#3E7B52';
+                    txt.textContent = 'Displej nezhasne';
+                    wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+                    return;
+                } catch (e) {}
+            }
+            dot.style.backgroundColor = '#B58338';
+            txt.textContent = 'Displej aktivní';
+        }
+
+        async function releaseWakeLock() {
+            if (wakeLockSentinel) {
+                try { await wakeLockSentinel.release(); } catch (e) {}
+                wakeLockSentinel = null;
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && state.currentSongId) {
+                activateWakeLock();
+            }
+        });
+
+        let scrollRAF = null;
+        let scrollAccumulator = 0;
+        let touchPausedUntil = 0;
+        let lastFrameTs = 0;
+        const SCROLL_SPEEDS = [
+            { label: '1×', pxPerSec: 13 },
+            { label: '2×', pxPerSec: 24 },
+            { label: '3×', pxPerSec: 38 }
+        ];
+
+        function autoScrollLoop(ts) {
+            if (!state.autoScrolling) return;
+            if (!lastFrameTs) lastFrameTs = ts;
+            const dt = Math.min(0.1, (ts - lastFrameTs) / 1000);
+            lastFrameTs = ts;
+
+            if (Date.now() > touchPausedUntil) {
+                scrollAccumulator += SCROLL_SPEEDS[state.scrollSpeedIdx].pxPerSec * dt;
+                if (scrollAccumulator >= 1) {
+                    const step = Math.floor(scrollAccumulator);
+                    scrollAccumulator -= step;
+                    window.scrollBy(0, step);
+                    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 4) {
+                        stopAutoScroll();
+                        return;
+                    }
+                }
+            }
+            scrollRAF = requestAnimationFrame(autoScrollLoop);
+        }
+
+        function stopAutoScroll() {
+            state.autoScrolling = false;
+            lastFrameTs = 0;
+            if (scrollRAF) cancelAnimationFrame(scrollRAF);
+            const btn = document.getElementById('autoscroll-btn');
+            if (btn) {
+                btn.textContent = '▶ Auto-scroll';
+                btn.style.backgroundColor = 'transparent';
+                btn.style.color = 'var(--ink)';
+            }
+        }
+
+        window.toggleAutoScroll = function() {
+            if (state.autoScrolling) {
+                stopAutoScroll();
+            } else {
+                state.autoScrolling = true;
+                lastFrameTs = 0;
+                const btn = document.getElementById('autoscroll-btn');
+                btn.textContent = '❚❚ Auto-scroll';
+                btn.style.backgroundColor = 'var(--ink)';
+                btn.style.color = 'var(--bg)';
+                scrollRAF = requestAnimationFrame(autoScrollLoop);
+            }
+        };
+
+        window.cycleScrollSpeed = function() {
+            state.scrollSpeedIdx = (state.scrollSpeedIdx + 1) % SCROLL_SPEEDS.length;
+            document.getElementById('autoscroll-speed-btn').textContent = SCROLL_SPEEDS[state.scrollSpeedIdx].label;
+        };
+
+        window.addEventListener('touchmove', () => {
+            if (state.autoScrolling) touchPausedUntil = Date.now() + 1400;
+        }, { passive: true });
+
+        // =====================================================================
+        // 8. HOMEPAGE LIBRARY RENDERING (MONTSERRAT TITLES + F/J HEARTS)
+        // =====================================================================
+        function normText(s) {
+            return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        }
+
+        window.clearSearch = function() {
+            document.getElementById('search-input').value = '';
+            window.renderLibrary();
+        };
+
+        window.setLikeFilter = function(f) {
+            state.likeFilter = f;
+            document.querySelectorAll('[data-like-filter]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-like-filter') === f);
+            });
+            window.renderLibrary();
+        };
+
+        window.setSortBy = function(mode) {
+            state.sortBy = mode;
+            savePrefsLocally();
+            window.renderLibrary();
+        };
+
+        function updateSortButtonsUI() {
+            const aBtn = document.getElementById('sort-artist-btn');
+            const tBtn = document.getElementById('sort-title-btn');
+            if (state.sortBy === 'ARTIST') {
+                aBtn.style.backgroundColor = 'var(--surface-elevated)';
+                aBtn.style.color = 'var(--ink)';
+                tBtn.style.backgroundColor = 'transparent';
+                tBtn.style.color = 'var(--ink-muted)';
+            } else {
+                tBtn.style.backgroundColor = 'var(--surface-elevated)';
+                tBtn.style.color = 'var(--ink)';
+                aBtn.style.backgroundColor = 'transparent';
+                aBtn.style.color = 'var(--ink-muted)';
+            }
+        }
+
+        function renderHeartButtonsHTML(song) {
+            const fCls = song.likedF ? 'heart-badge liked-f' : 'heart-badge';
+            const jCls = song.likedJ ? 'heart-badge liked-j' : 'heart-badge';
+            return `
+                <button type="button" onclick="event.stopPropagation(); window.toggleSongLike('${song.id}', 'F')" class="${fCls}" title="Filip (Ukulele)">
+                    <span>${song.likedF ? '♥' : '♡'}</span><span>F</span>
+                </button>
+                <button type="button" onclick="event.stopPropagation(); window.toggleSongLike('${song.id}', 'J')" class="${jCls}" title="Jarunka (Kytara)">
+                    <span>${song.likedJ ? '♥' : '♡'}</span><span>J</span>
+                </button>
+            `;
+        }
+
+        window.toggleSongLike = async function(songId, person) {
+            const s = state.songs.find(x => x.id === songId);
+            if (!s) return;
+            if (person === 'F') s.likedF = !s.likedF;
+            if (person === 'J') s.likedJ = !s.likedJ;
+            s.updatedAt = new Date().toISOString();
+            saveSongsLocally();
+
+            if (state.currentSongId === songId) {
+                document.getElementById('reader-likes').innerHTML = renderHeartButtonsHTML(s);
+            }
+            window.renderLibrary();
+            await pushSongsToGitHubQuietly();
+        };
+
+        window.renderLibrary = function() {
+            updateSortButtonsUI();
+            document.getElementById('count-all').textContent = state.songs.length;
+
+            const rawQ = document.getElementById('search-input').value;
+            const clrBtn = document.getElementById('search-clear-btn');
+            clrBtn.classList.toggle('hidden', !rawQ);
+            clrBtn.classList.toggle('flex', Boolean(rawQ));
+            const q = normText(rawQ);
+
+            const filtered = state.songs.filter(s => {
+                if (state.likeFilter === 'F' && !s.likedF) return false;
+                if (state.likeFilter === 'J' && !s.likedJ) return false;
+                if (state.likeFilter === 'BOTH' && !(s.likedF && s.likedJ)) return false;
+                if (q) {
+                    const hay = normText(`${s.title} ${s.artist} ${s.content}`);
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const container = document.getElementById('songs-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="py-16 text-center space-y-3">
+                        <p class="text-base font-medium" style="color: var(--ink-muted);">Žádná píseň neodpovídá hledání</p>
+                        <button type="button" onclick="window.openSongEditor()" class="px-4 py-2 rounded-full hairline-box text-xs font-semibold cursor-pointer">
+                            + Přidat novou píseň
+                        </button>
+                    </div>`;
+                return;
+            }
+
+            if (state.sortBy === 'TITLE') {
+                const sorted = [...filtered].sort((a, b) => a.title.localeCompare(b.title, 'cs'));
+                container.innerHTML = `<div>` + sorted.map(s => `
+                    <div onclick="window.openSongReader('${s.id}')" class="py-3.5 hairline-b flex items-center justify-between gap-3 cursor-pointer group">
+                        <div class="min-w-0 pr-2">
+                            <div class="font-montserrat text-base sm:text-lg font-semibold leading-snug truncate group-hover:opacity-75 transition">
+                                ${esc(s.title)}
+                            </div>
+                            <div class="text-xs mt-0.5 flex items-center gap-2 truncate" style="color: var(--ink-muted);">
+                                <span>${esc(s.artist || 'Neznámý interpret')}</span>
+                                ${s.capo ? `<span class="px-1.5 py-0.2 rounded hairline-box text-[10px]">${esc(s.capo)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            ${renderHeartButtonsHTML(s)}
+                        </div>
+                    </div>
+                `).join('') + `</div>`;
+            } else {
+                const sorted = [...filtered].sort((a, b) => {
+                    const cmp = (a.artist || 'Z').localeCompare(b.artist || 'Z', 'cs');
+                    return cmp !== 0 ? cmp : a.title.localeCompare(b.title, 'cs');
+                });
+                const groups = new Map();
+                sorted.forEach(s => {
+                    const art = (s.artist || 'Ostatní').trim();
+                    if (!groups.has(art)) groups.set(art, []);
+                    groups.get(art).push(s);
+                });
+
+                let html = '';
+                groups.forEach((songs, artist) => {
+                    html += `
+                        <div class="mt-5 first:mt-2">
+                            <div class="text-[11px] uppercase tracking-[0.15em] font-semibold pb-1.5 hairline-b" style="color: var(--ink-muted);">
+                                ${esc(artist)}
+                            </div>
+                            <div>
+                                ${songs.map(s => `
+                                    <div onclick="window.openSongReader('${s.id}')" class="py-3.5 hairline-b flex items-center justify-between gap-3 cursor-pointer group">
+                                        <div class="min-w-0 pr-2 flex items-center gap-2">
+                                            <span class="font-montserrat text-base sm:text-lg font-semibold leading-snug truncate group-hover:opacity-75 transition">
+                                                ${esc(s.title)}
+                                            </span>
+                                            ${s.capo ? `<span class="px-2 py-0.5 rounded-full hairline-box text-[10px] font-medium shrink-0" style="color: var(--ink-muted);">${esc(s.capo)}</span>` : ''}
+                                        </div>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            ${renderHeartButtonsHTML(s)}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>`;
+                });
+                container.innerHTML = html;
+            }
+        };
+
+        // =====================================================================
+        // 9. SONG DETAIL READER VIEW
+        // =====================================================================
+        window.openSongReader = function(songId) {
+            const song = state.songs.find(s => s.id === songId);
+            if (!song) return;
+            state.currentSongId = songId;
+            state.transpose = 0;
+            stopAutoScroll();
+
+            document.getElementById('view-library').classList.add('hidden');
+            document.getElementById('view-reader').classList.remove('hidden');
+            document.getElementById('brand-header').classList.add('hidden');
+            document.getElementById('btn-header-add').classList.add('hidden');
+
+            const backBtn = document.getElementById('btn-back-list');
+            backBtn.classList.remove('hidden');
+            backBtn.classList.add('inline-flex');
+
+            refreshReaderContent();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            activateWakeLock();
+        };
+
+        window.closeSongReader = function() {
+            state.currentSongId = null;
+            stopAutoScroll();
+            releaseWakeLock();
+
+            document.getElementById('view-reader').classList.add('hidden');
+            document.getElementById('view-library').classList.remove('hidden');
+            document.getElementById('brand-header').classList.remove('hidden');
+            document.getElementById('btn-header-add').classList.remove('hidden');
+
+            const backBtn = document.getElementById('btn-back-list');
+            backBtn.classList.add('hidden');
+            backBtn.classList.remove('inline-flex');
+            window.renderLibrary();
+        };
+
+        function refreshReaderContent() {
+            const song = state.songs.find(s => s.id === state.currentSongId);
+            if (!song) return;
+
+            document.getElementById('reader-artist').textContent = song.artist || 'Neznámý interpret';
+            document.getElementById('reader-title').textContent = song.title;
+            document.getElementById('reader-likes').innerHTML = renderHeartButtonsHTML(song);
+
+            const capoEl = document.getElementById('reader-capo-badge');
+            if (song.capo) {
+                capoEl.textContent = song.capo;
+                capoEl.classList.remove('hidden');
+            } else {
+                capoEl.classList.add('hidden');
+            }
+
+            const srcLink = document.getElementById('reader-source-link');
+            if (song.sourceUrl) {
+                srcLink.href = song.sourceUrl;
+                srcLink.classList.remove('hidden');
+            } else {
+                srcLink.classList.add('hidden');
+            }
+
+            const trBadge = document.getElementById('transpose-badge');
+            trBadge.textContent = state.transpose > 0 ? `+${state.transpose}` : String(state.transpose);
+
+            const sheetEl = document.getElementById('reader-sheet');
+            sheetEl.style.fontSize = `${state.fontSize}px`;
+            sheetEl.innerHTML = renderSheetHTML(song.content, state.transpose);
+
+            const uniqueChords = extractUniqueChordsFromSong(song.content, state.transpose);
+            const stripEl = document.getElementById('reader-chord-strip');
+            const pillsEl = document.getElementById('reader-chord-pills');
+            if (uniqueChords.length > 0) {
+                stripEl.classList.remove('hidden');
+                pillsEl.innerHTML = uniqueChords.map(c => `<span class="px-2 py-0.5 rounded-md" style="background-color: var(--chord-bg);">${esc(c)}</span>`).join('');
+            } else {
+                stripEl.classList.add('hidden');
+            }
+        }
+
+        window.transposeCurrent = function(delta) {
+            state.transpose = ((state.transpose + delta + 18) % 12) - 6;
+            refreshReaderContent();
+        };
+        window.resetTranspose = function() {
+            state.transpose = 0;
+            refreshReaderContent();
+        };
+        window.changeFontSize = function(delta) {
+            state.fontSize = Math.min(24, Math.max(13, state.fontSize + delta));
+            savePrefsLocally();
+            refreshReaderContent();
+        };
+
+        window.confirmDeleteCurrentSong = function() {
+            const song = state.songs.find(s => s.id === state.currentSongId);
+            if (!song) return;
+            document.getElementById('confirm-message').textContent = `Opravdu smazat píseň „${song.title}“ ze zpěvníku?`;
+            document.getElementById('confirm-ok-btn').onclick = async () => {
+                state.songs = state.songs.filter(s => s.id !== song.id);
+                saveSongsLocally();
+                window.closeModal('modal-confirm');
+                window.closeSongReader();
+                showToast('Píseň smazána');
+                await pushSongsToGitHubQuietly();
+            };
+            openModal('modal-confirm');
+        };
+
+        // =====================================================================
+        // 10. UKULELE & GUITAR SVG CHORD DIAGRAM MODAL
+        // =====================================================================
+        function buildFretboardSVG(frets, barreFret, label) {
+            const numStrings = frets.length;
+            const numFrets = 4;
+            const activeFrets = frets.filter(f => f > 0);
+            const maxFret = activeFrets.length ? Math.max(...activeFrets) : 1;
+            const minFret = activeFrets.length ? Math.min(...activeFrets) : 1;
+            const baseFret = maxFret <= 4 ? 1 : minFret;
+
+            const padL = baseFret > 1 ? 22 : 14;
+            const padR = 12;
+            const padT = 22;
+            const padB = 10;
+            const strGap = numStrings === 4 ? 16 : 12.5;
+            const fretGap = 17;
+            const gridW = (numStrings - 1) * strGap;
+            const gridH = numFrets * fretGap;
+            const W = padL + gridW + padR;
+            const H = padT + gridH + padB;
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full max-w-[110px] mx-auto block" fill="none" stroke="currentColor">`;
+            svg += `<line x1="${padL}" y1="${padT}" x2="${padL + gridW}" y2="${padT}" stroke-width="${baseFret === 1 ? 3.2 : 1.2}"/>`;
+
+            if (baseFret > 1) {
+                svg += `<text x="${padL - 6}" y="${padT + fretGap * 0.72}" text-anchor="end" font-size="9.5" font-weight="700" fill="currentColor" stroke="none">${baseFret}fr</text>`;
+            }
+
+            for (let f = 1; f <= numFrets; f++) {
+                const y = padT + f * fretGap;
+                svg += `<line x1="${padL}" y1="${y}" x2="${padL + gridW}" y2="${y}" stroke-width="1" stroke-opacity="0.38"/>`;
+            }
+            for (let s = 0; s < numStrings; s++) {
+                const x = padL + s * strGap;
+                svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + gridH}" stroke-width="1.15" stroke-opacity="0.68"/>`;
+            }
+
+            if (barreFret && barreFret >= baseFret && barreFret < baseFret + numFrets) {
+                const firstIdx = frets.findIndex(f => f >= barreFret);
+                let lastIdx = numStrings - 1;
+                for (let i = numStrings - 1; i >= 0; i--) { if (frets[i] >= barreFret) { lastIdx = i; break; } }
+                if (firstIdx !== -1 && lastIdx > firstIdx) {
+                    const relF = barreFret - baseFret + 1;
+                    const cy = padT + (relF - 0.5) * fretGap;
+                    svg += `<line x1="${padL + firstIdx * strGap}" y1="${cy}" x2="${padL + lastIdx * strGap}" y2="${cy}" stroke="var(--chord)" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.85"/>`;
+                }
+            }
+
+            frets.forEach((f, s) => {
+                const x = padL + s * strGap;
+                if (f === -1) {
+                    svg += `<text x="${x}" y="${padT - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" opacity="0.55" stroke="none">×</text>`;
+                } else if (f === 0) {
+                    svg += `<circle cx="${x}" cy="${padT - 8}" r="3" stroke-width="1.3" fill="none" opacity="0.7"/>`;
+                } else {
+                    const rel = f - baseFret + 1;
+                    if (rel >= 1 && rel <= numFrets) {
+                        const cy = padT + (rel - 0.5) * fretGap;
+                        svg += `<circle cx="${x}" cy="${cy}" r="4.5" fill="var(--chord)" stroke="none"/>`;
+                    }
+                }
+            });
+
+            svg += `</svg>`;
+            return `
+                <div class="flex flex-col items-center">
+                    <span class="text-[10px] uppercase tracking-wider mb-0.5 font-medium" style="color: var(--ink-subtle);">${label}</span>
+                    ${svg}
+                </div>`;
+        }
+
+        function renderChordCardHTML(chordName) {
+            const entry = CHORD_LIBRARY[chordName];
+            if (!entry) {
+                return `
+                    <div class="p-3 rounded-2xl hairline-box flex flex-col items-center justify-center text-center" style="background-color: var(--surface-elevated);">
+                        <div class="text-base font-bold" style="color: var(--chord);">${esc(chordName)}</div>
+                        <div class="text-[11px] mt-2" style="color: var(--ink-muted);">Vlastní obrat</div>
+                    </div>`;
+            }
+
+            let diagrams = '';
+            if (state.chordInstrument === 'UKU') {
+                diagrams = buildFretboardSVG(entry.uku, entry.ukuBarre, 'Ukulele');
+            } else if (state.chordInstrument === 'GIT') {
+                diagrams = buildFretboardSVG(entry.git, entry.gitBarre, 'Kytara');
+            } else {
+                diagrams = `<div class="grid grid-cols-2 gap-2 w-full">
+                    ${buildFretboardSVG(entry.uku, entry.ukuBarre, 'Ukulele')}
+                    ${buildFretboardSVG(entry.git, entry.gitBarre, 'Kytara')}
+                </div>`;
+            }
+
+            return `
+                <div class="p-3 rounded-2xl hairline-box flex flex-col items-center" style="background-color: var(--surface-elevated);">
+                    <div class="text-base font-bold mb-1" style="color: var(--chord);">${esc(chordName)}</div>
+                    ${diagrams}
+                </div>`;
+        }
+
+        window.setChordInstrument = function(inst) {
+            state.chordInstrument = inst;
+            savePrefsLocally();
+            renderChordDirectory();
+        };
+
+        function renderChordDirectory() {
+            ['UKU', 'GIT', 'BOTH'].forEach(k => {
+                const btn = document.getElementById('inst-' + k.toLowerCase());
+                const active = state.chordInstrument === k;
+                btn.style.backgroundColor = active ? 'var(--ink)' : 'transparent';
+                btn.style.color = active ? 'var(--bg)' : 'var(--ink-muted)';
+            });
+
+            const gridCols = state.chordInstrument === 'BOTH'
+                ? 'grid-cols-1 sm:grid-cols-2'
+                : 'grid-cols-3 sm:grid-cols-4';
+
+            let html = '';
+
+            if (state.currentSongId) {
+                const song = state.songs.find(s => s.id === state.currentSongId);
+                if (song) {
+                    const songChords = extractUniqueChordsFromSong(song.content, state.transpose);
+                    if (songChords.length > 0) {
+                        html += `
+                            <div>
+                                <div class="flex items-baseline justify-between mb-2.5 pb-1.5 hairline-b">
+                                    <h4 class="text-sm font-bold uppercase tracking-wider">Akordy v této písni</h4>
+                                    <span class="text-[11px] font-medium" style="color: var(--chord);">${state.transpose !== 0 ? `tónina ${state.transpose > 0 ? '+' : ''}${state.transpose}` : esc(song.title)}</span>
+                                </div>
+                                <div class="grid ${gridCols} gap-2.5">
+                                    ${songChords.map(renderChordCardHTML).join('')}
+                                </div>
+                            </div>`;
+                    }
+                }
+            }
+
+            const sections = [
+                { title: 'Dur', keys: ['C', 'D', 'E', 'F', 'G', 'A', 'H', 'B', 'F#'] },
+                { title: 'Moll', keys: ['Emi', 'Ami', 'Dmi', 'Hmi', 'F#mi', 'C#mi', 'Gmi', 'Cmi', 'Fmi'] },
+                { title: 'Sedmičkové & Ostatní', keys: ['C7', 'D7', 'E7', 'G7', 'A7', 'H7', 'Fmaj7', 'Cmaj7', 'Amaj7', 'Dsus4', 'Asus2', 'Ami7', 'Dmi7', 'Emi7'] }
+            ];
+
+            sections.forEach(sec => {
+                html += `
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-wider mb-2.5 pb-1.5 hairline-b" style="color: var(--ink-muted);">${sec.title}</h4>
+                        <div class="grid ${gridCols} gap-2.5">
+                            ${sec.keys.map(renderChordCardHTML).join('')}
+                        </div>
+                    </div>`;
+            });
+
+            document.getElementById('chord-directory-body').innerHTML = html;
+        }
+
+        window.openChordModal = function() {
+            renderChordDirectory();
+            openModal('modal-chords');
+        };
+
+        // =====================================================================
+        // 11. SAFE CLOUDFLARE-PROOF URL SLUG PARSER & 1-TAP CLIPBOARD CLEANER
+        //     Zero external proxies! Parses Artist & Title from URL immediately
+        //     and cleans copied song text from Safari clipboard in 1 tap.
+        // =====================================================================
+        function slugToTitleCase(slug) {
+            return String(slug || '')
+                .replace(/-(ukulele|chords|tabs|tab|akordy|ver-\d+|\d{4,})$/gi, '')
+                .replace(/-(ukulele|chords|tabs|tab|akordy)$/gi, '')
+                .split('-')
+                .filter(Boolean)
+                .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+                .join(' ');
+        }
+
+        window.handleUrlSlugParse = function(rawUrl) {
+            const trimmed = String(rawUrl || '').trim();
+            if (!/^https?:\/\//i.test(trimmed)) return;
+            try {
+                const u = new URL(trimmed);
+                const parts = u.pathname.split('/').filter(Boolean);
+                let artist = '';
+                let title = '';
+
+                if (u.hostname.includes('ultimate-guitar.com')) {
+                    // e.g. /tab/scorpions/wind-of-change-ukulele-1270993
+                    const tabIdx = parts.indexOf('tab');
+                    if (tabIdx !== -1 && parts.length >= tabIdx + 3) {
+                        artist = slugToTitleCase(parts[tabIdx + 1]);
+                        title = slugToTitleCase(parts[tabIdx + 2]);
+                    }
+                } else if (parts.length >= 2) {
+                    // e.g. pisnicky-akordy.cz/nirvana/where-did-you-sleep-last-night
+                    artist = slugToTitleCase(parts[parts.length - 2]);
+                    title = slugToTitleCase(parts[parts.length - 1]);
+                }
+
+                const artistInput = document.getElementById('edit-artist');
+                const titleInput = document.getElementById('edit-title');
+                if (artist && !artistInput.value.trim()) artistInput.value = artist;
+                if (title && !titleInput.value.trim()) titleInput.value = title;
+
+                if (artist || title) {
+                    const msg = document.getElementById('import-status-msg');
+                    msg.textContent = `✓ Rozpoznáno z odkazu: ${artist} — ${title}. Nyní klepni na „1. Otevřít odkaz“, zkopíruj text písně a klepni na krok 2.`;
+                    msg.style.color = 'var(--ink)';
+                }
+            } catch (e) {}
+        };
+
+        window.openSourceUrlInBrowser = function() {
+            const url = document.getElementById('import-url-input').value.trim();
+            const msg = document.getElementById('import-status-msg');
+            if (!url || !/^https?:\/\//i.test(url)) {
+                msg.textContent = 'Nejdřív vlož platný https:// odkaz do pole výše.';
+                msg.style.color = 'var(--chord)';
+                return;
+            }
+            window.handleUrlSlugParse(url);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        };
+
+        function isCloudflareVerificationText(txt) {
+            return /Performing security verification|challenges\.cloudflare\.com|Incompatible browser extension or network configuration|Enable JavaScript and cookies to continue/i.test(txt);
+        }
+
+        function cleanRawSongText(raw) {
+            let txt = String(raw || '')
+                .replace(/\r\n/g, '\n')
+                .replace(/\u00A0/g, ' ')
+                .replace(/\[ch\]/gi, '')
+                .replace(/\[\/ch\]/gi, '')
+                .replace(/\[tab\]/gi, '')
+                .replace(/\[\/tab\]/gi, '');
+
+            const junkLinePatterns = [
+                /^transpozice:?.*$/i,
+                /^tisk(\s*\|\s*stáhnout)?.*$/i,
+                /^stáhnout\s+pdf.*$/i,
+                /^velikost písma.*$/i,
+                /^přidat do (oblíbených|zpěvníku).*$/i,
+                /^hodnocení:.*$/i,
+                /^autor(\s+hudby|\s+textu)?:.*$/i,
+                /^zobrazit\s+akordy.*$/i,
+                /^automatický\s+posun.*$/i,
+                /^difficulty:\s*.*$/i,
+                /^tuning:\s*.*$/i,
+                /^key:\s*.*$/i,
+                /^strumming.*$/i,
+                /^there is no strumming pattern.*$/i,
+                /^by\s+helping\s+ug.*$/i,
+                /^✕$/
+            ];
+
+            const lines = txt.split('\n').map(l => l.replace(/\s+$/, ''));
+            const cleaned = lines.filter(l => !junkLinePatterns.some(rx => rx.test(l.trim())));
+            return cleaned.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        }
+
+        window.pasteAndCleanFromClipboard = async function() {
+            const msg = document.getElementById('import-status-msg');
+            const area = document.getElementById('edit-content');
+
+            if (!navigator.clipboard || !navigator.clipboard.readText) {
+                msg.textContent = 'Prohlížeč nepovolil přímé čtení schránky — podrž prst v textovém poli níže, zvol „Vložit“ a klepni na „Vyčistit reklamy a zarovnat“.';
+                msg.style.color = 'var(--chord)';
+                area.focus();
+                return;
+            }
+
+            try {
+                const clipText = await navigator.clipboard.readText();
+                if (!clipText || !clipText.trim()) {
+                    msg.textContent = 'Schránka je zatím prázdná. Zkopíruj text s akordy na otevřené stránce.';
+                    msg.style.color = 'var(--chord)';
+                    return;
+                }
+                if (isCloudflareVerificationText(clipText)) {
+                    msg.textContent = 'Ve schránce je text ověření Cloudflare místo písně. Počkej v Safari na načtení písně a zkopíruj samotný text s akordy.';
+                    msg.style.color = 'var(--chord)';
+                    return;
+                }
+
+                area.value = cleanRawSongText(clipText);
+                window.updateEditorLivePreview();
+                msg.textContent = '✓ Text a akordy byly vloženy ze schránky, vyčištěny a zarovnány.';
+                msg.style.color = '#3E7B52';
+                showToast('Vloženo a zarovnáno ze schránky');
+            } catch (e) {
+                msg.textContent = 'Podrž prst přímo v poli „Text a akordy“ níže, dej Vložit a klepni na „Vyčistit reklamy a zarovnat“.';
+                msg.style.color = 'var(--chord)';
+                area.focus();
+            }
+        };
+
+        window.cleanPastedContent = function() {
+            const area = document.getElementById('edit-content');
+            if (isCloudflareVerificationText(area.value)) {
+                area.value = '';
+                window.updateEditorLivePreview();
+                showToast('Odstraněna chybová hláška Cloudflare');
+                return;
+            }
+            area.value = cleanRawSongText(area.value);
+            window.updateEditorLivePreview();
+            showToast('Text vyčištěn a akordy zarovnány');
+        };
+
+        window.updateEditorLivePreview = function() {
+            const val = document.getElementById('edit-content').value;
+            const wrap = document.getElementById('editor-preview-wrap');
+            const box = document.getElementById('editor-live-preview');
+            if (!val.trim()) {
+                wrap.classList.add('hidden');
+                return;
+            }
+            wrap.classList.remove('hidden');
+            box.innerHTML = renderSheetHTML(val, 0);
+        };
+
+        // =====================================================================
+        // 12. SONG EDITOR MODAL (ADD / EDIT / DELETE)
+        // =====================================================================
+        window.openSongEditor = function(songToEdit = null) {
+            const delBtn = document.getElementById('btn-delete-song');
+            const msg = document.getElementById('import-status-msg');
+            msg.textContent = 'Vlož URL (automaticky vyplní interpreta a název), otevři stránku v Safari, zkopíruj text s akordy a klepni na krok 2.';
+            msg.style.color = 'var(--ink-muted)';
+
+            if (songToEdit) {
+                document.getElementById('editor-heading').textContent = 'Upravit píseň';
+                document.getElementById('edit-song-id').value = songToEdit.id;
+                document.getElementById('import-url-input').value = songToEdit.sourceUrl || '';
+                document.getElementById('edit-artist').value = songToEdit.artist || '';
+                document.getElementById('edit-title').value = songToEdit.title || '';
+                document.getElementById('edit-capo').value = songToEdit.capo || '';
+                document.getElementById('edit-content').value = songToEdit.content || '';
+                state.editorLikedF = Boolean(songToEdit.likedF);
+                state.editorLikedJ = Boolean(songToEdit.likedJ);
+                delBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('editor-heading').textContent = 'Přidat píseň';
+                document.getElementById('edit-song-id').value = '';
+                document.getElementById('import-url-input').value = '';
+                document.getElementById('edit-artist').value = '';
+                document.getElementById('edit-title').value = '';
+                document.getElementById('edit-capo').value = '';
+                document.getElementById('edit-content').value = '';
+                state.editorLikedF = false;
+                state.editorLikedJ = false;
+                delBtn.classList.add('hidden');
+            }
+            syncEditorLikeUI();
+            window.updateEditorLivePreview();
+            openModal('modal-editor');
+        };
+
+        window.editCurrentSong = function() {
+            const song = state.songs.find(s => s.id === state.currentSongId);
+            if (song) window.openSongEditor(song);
+        };
+
+        function syncEditorLikeUI() {
+            document.getElementById('edit-like-f').className = state.editorLikedF ? 'heart-badge liked-f' : 'heart-badge';
+            document.getElementById('edit-like-j').className = state.editorLikedJ ? 'heart-badge liked-j' : 'heart-badge';
+        }
+
+        window.toggleEditorLike = function(who) {
+            if (who === 'F') state.editorLikedF = !state.editorLikedF;
+            if (who === 'J') state.editorLikedJ = !state.editorLikedJ;
+            syncEditorLikeUI();
+        };
+
+        window.saveSongFromEditor = async function() {
+            const title = document.getElementById('edit-title').value.trim();
+            const artist = document.getElementById('edit-artist').value.trim() || 'Neznámý interpret';
+            const capo = document.getElementById('edit-capo').value.trim();
+            const rawContent = document.getElementById('edit-content').value;
+            const sourceUrl = document.getElementById('import-url-input').value.trim();
+            const existingId = document.getElementById('edit-song-id').value;
+
+            if (isCloudflareVerificationText(rawContent)) {
+                showToast('Text obsahuje hlášku Cloudflare — vlož prosím skutečný text písně');
+                return;
+            }
+
+            const content = cleanRawSongText(rawContent);
+            if (!title || !content) {
+                showToast('Vyplň prosím název písně a text s akordy');
+                return;
+            }
+
+            let targetId = existingId;
+            if (existingId) {
+                const s = state.songs.find(x => x.id === existingId);
+                if (s) {
+                    Object.assign(s, {
+                        title, artist, capo, content, sourceUrl,
+                        likedF: state.editorLikedF,
+                        likedJ: state.editorLikedJ,
+                        updatedAt: new Date().toISOString()
+                    });
+                }
+            } else {
+                targetId = 'song-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+                state.songs.push({
+                    id: targetId,
+                    title, artist, capo, content, sourceUrl,
+                    likedF: state.editorLikedF,
+                    likedJ: state.editorLikedJ,
+                    updatedAt: new Date().toISOString()
+                });
+            }
+
+            saveSongsLocally();
+            window.closeModal('modal-editor');
+            window.openSongReader(targetId);
+            showToast('Píseň uložena do zpěvníku');
+            await pushSongsToGitHubQuietly();
+        };
+
+        window.deleteSongFromEditor = function() {
+            const id = document.getElementById('edit-song-id').value;
+            const song = state.songs.find(s => s.id === id);
+            if (!song) return;
+
+            document.getElementById('confirm-message').textContent = `Opravdu smazat píseň „${song.title}“ ze zpěvníku?`;
+            document.getElementById('confirm-ok-btn').onclick = async () => {
+                state.songs = state.songs.filter(s => s.id !== id);
+                saveSongsLocally();
+                window.closeModal('modal-confirm');
+                window.closeModal('modal-editor');
+                window.closeSongReader();
+                showToast('Píseň smazána');
+                await pushSongsToGitHubQuietly();
+            };
+            openModal('modal-confirm');
+        };
+
+        // =====================================================================
+        // 13. OFFICIAL GITHUB REST API `songs.json` SYNC
+        // =====================================================================
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        function base64ToUtf8(b64) {
+            const bin = atob(b64.replace(/\s/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+
+        function setSyncIndicator(text, isConnected = false) {
+            const el = document.getElementById('sync-status-dot');
+            if (!el) return;
+            el.textContent = isConnected ? `● ${text}` : `○ ${text}`;
+            el.style.color = isConnected ? 'var(--chord)' : 'var(--ink-muted)';
+        }
+
+        function buildSongsJsonPayload() {
+            return JSON.stringify({
+                app: '10strings',
+                updatedAt: new Date().toISOString(),
+                songs: state.songs
+            }, null, 2);
+        }
+
+        function mergeSongLists(localList, remoteList) {
+            const byId = new Map();
+            localList.forEach(s => byId.set(s.id, s));
+            remoteList.forEach(r => {
+                const loc = byId.get(r.id);
+                if (!loc || (r.updatedAt || '') >= (loc.updatedAt || '')) {
+                    byId.set(r.id, r);
+                }
+            });
+            return Array.from(byId.values());
+        }
+
+        async function loadStaticSongsJsonIfAvailable() {
+            if (state.gh.owner && state.gh.repo && state.gh.token) {
+                await window.pullFromGitHub(false);
+                return;
+            }
+            try {
+                const res = await fetch(`./songs.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    const list = Array.isArray(data) ? data : data?.songs;
+                    if (Array.isArray(list) && list.length > 0) {
+                        state.songs = mergeSongLists(state.songs, list);
+                        saveSongsLocally();
+                        window.renderLibrary();
+                        setSyncIndicator('Načteno ze songs.json', false);
+                    }
+                }
+            } catch (e) {}
+        }
+
+        window.pullFromGitHub = async function(manual = false) {
+            const { owner, repo, branch, token } = state.gh;
+            const fb = document.getElementById('gh-sync-feedback');
+            if (!owner || !repo) {
+                if (manual && fb) fb.textContent = 'Vyplň prosím GitHub uživatele a název repozitáře.';
+                return;
+            }
+
+            try {
+                setSyncIndicator('Synchronizuji…', true);
+                const headers = { 'Accept': 'application/vnd.github+json' };
+                if (token) headers['Authorization'] = `Bearer ${token}`;
+                const brQuery = branch ? `?ref=${encodeURIComponent(branch)}` : '';
+
+                const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/songs.json${brQuery}`, {
+                    headers,
+                    cache: 'no-store'
+                });
+
+                if (res.status === 404) {
+                    if (token) {
+                        await pushSongsToGitHubQuietly(true);
+                        if (manual && fb) fb.textContent = '✓ Vytvořen nový soubor songs.json přímo v repozitáři!';
+                    }
+                    return;
+                }
+
+                if (!res.ok) throw new Error('GitHub HTTP ' + res.status);
+                const fileMeta = await res.json();
+                state.gh.lastSha = fileMeta.sha || '';
+                const decoded = base64ToUtf8(fileMeta.content || '');
+                const parsed = JSON.parse(decoded);
+                const remoteSongs = Array.isArray(parsed) ? parsed : parsed?.songs;
+
+                if (Array.isArray(remoteSongs) && remoteSongs.length > 0) {
+                    state.songs = remoteSongs;
+                    saveSongsLocally();
+                    window.renderLibrary();
+                    if (state.currentSongId) refreshReaderContent();
+                }
+
+                setSyncIndicator('GitHub propojen', true);
+                if (manual) {
+                    if (fb) fb.textContent = `✓ Načteno ${state.songs.length} písní z ${owner}/${repo}/songs.json`;
+                    showToast('Synchronizováno s GitHubem');
+                }
+            } catch (err) {
+                setSyncIndicator('Chyba spojení', false);
+                if (manual && fb) fb.textContent = 'Nepodařilo se spojit s GitHubem. Zkontroluj uživatele, repozitář, branch a oprávnění Tokenu (Contents: Read & Write).';
+            }
+        };
+
+        async function pushSongsToGitHubQuietly(forceFeedback = false) {
+            const { owner, repo, branch, token } = state.gh;
+            if (!owner || !repo || !token) return;
+
+            const br = branch || 'main';
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/songs.json`;
+            const headers = {
+                'Accept': 'application/vnd.github+json',
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            };
+
+            try {
+                setSyncIndicator('Ukládám…', true);
+                let sha = state.gh.lastSha;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(br)}`, { headers, cache: 'no-store' });
+                if (getRes.ok) {
+                    const meta = await getRes.json();
+                    sha = meta.sha;
+                } else if (getRes.status === 404) {
+                    sha = '';
+                }
+
+                const body = {
+                    message: `Aktualizace zpěvníku 10strings (${state.songs.length} písní)`,
+                    content: utf8ToBase64(buildSongsJsonPayload()),
+                    branch: br
+                };
+                if (sha) body.sha = sha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify(body)
+                });
+                if (!putRes.ok) throw new Error('PUT ' + putRes.status);
+                const putData = await putRes.json();
+                state.gh.lastSha = putData?.content?.sha || '';
+                setSyncIndicator('Synchronizováno', true);
+                if (forceFeedback) showToast('Uloženo do songs.json na GitHubu');
+            } catch (e) {
+                setSyncIndicator('Uloženo lokálně', false);
+            }
+        }
+
+        window.openSettingsModal = function() {
+            document.getElementById('gh-owner').value = state.gh.owner;
+            document.getElementById('gh-repo').value = state.gh.repo || '10strings';
+            document.getElementById('gh-branch').value = state.gh.branch || 'main';
+            document.getElementById('gh-token').value = state.gh.token;
+            document.getElementById('gh-sync-feedback').textContent = '';
+            syncGuidesToggleUI();
+            openModal('modal-settings');
+        };
+
+        window.saveAndSyncGitHub = async function() {
+            state.gh.owner = document.getElementById('gh-owner').value.trim();
+            state.gh.repo = document.getElementById('gh-repo').value.trim() || '10strings';
+            state.gh.branch = document.getElementById('gh-branch').value.trim() || 'main';
+            state.gh.token = document.getElementById('gh-token').value.trim();
+
+            try {
+                localStorage.setItem(STORAGE_GH, JSON.stringify({
+                    owner: state.gh.owner,
+                    repo: state.gh.repo,
+                    branch: state.gh.branch,
+                    token: state.gh.token
+                }));
+            } catch (e) {}
+
+            const fb = document.getElementById('gh-sync-feedback');
+            if (!state.gh.owner || !state.gh.repo || !state.gh.token) {
+                setSyncIndicator('Lokálně', false);
+                fb.textContent = 'GitHub údaje vymazány — zpěvník běží lokálně v tomto telefonu.';
+                return;
+            }
+
+            fb.textContent = 'Ukládám a ověřuji spojení s GitHubem…';
+            await pushSongsToGitHubQuietly(true);
+            fb.textContent = `✓ Propojeno s ${state.gh.owner}/${state.gh.repo} (${state.gh.branch}). Každá píseň i srdíčko ♥ F / ♥ J se nyní synchronizuje přes songs.json.`;
+        };
+
+        // =====================================================================
+        // 14. THEME, HEADING GUIDES TOGGLE & PWA ASSET GENERATORS
+        // =====================================================================
+        function applyThemeAndTypography() {
+            document.documentElement.classList.toggle('dusk', state.dusk);
+            document.documentElement.classList.toggle('clean-headings', !state.showGuides);
+            document.getElementById('theme-icon').textContent = state.dusk ? '☀' : '☾';
+            document.getElementById('meta-theme-color').setAttribute('content', state.dusk ? '#161513' : '#F6F3EC');
+            syncGuidesToggleUI();
+        }
+
+        function syncGuidesToggleUI() {
+            const btn = document.getElementById('btn-guides-toggle');
+            if (!btn) return;
+            if (state.showGuides) {
+                btn.textContent = 'Zapnuto';
+                btn.style.backgroundColor = 'var(--ink)';
+                btn.style.color = 'var(--bg)';
+            } else {
+                btn.textContent = 'Vypnuto';
+                btn.style.backgroundColor = 'var(--surface)';
+                btn.style.color = 'var(--ink-muted)';
+            }
+        }
+
+        window.toggleHeadingGuides = function() {
+            state.showGuides = !state.showGuides;
+            applyThemeAndTypography();
+            savePrefsLocally();
+        };
+
+        window.toggleTheme = function() {
+            state.dusk = !state.dusk;
+            applyThemeAndTypography();
+            savePrefsLocally();
+        };
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+        window.closeModal = function(id) {
+            const m = document.getElementById(id);
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        };
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            el.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2400);
+        }
+
+        window.downloadSongsJson = function() {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([buildSongsJsonPayload()], { type: 'application/json' }));
+            a.download = 'songs.json';
+            a.click();
+        };
+
+        window.downloadAppIcon = function() {
+            if (!generatedIconDataUrl) return showToast('Ikonka se připravuje…');
+            const a = document.createElement('a');
+            a.href = generatedIconDataUrl;
+            a.download = 'icon.png';
+            a.click();
+        };
+
+        window.downloadManifestJson = function() {
+            const manifest = {
+                name: '10strings — Domácí zpěvník',
+                short_name: '10strings',
+                description: 'Domácí zpěvník na 6 a 4 struny',
+                start_url: './index.html',
+                scope: './',
+                display: 'standalone',
+                background_color: '#F6F3EC',
+                theme_color: '#F6F3EC',
+                icons: [{ src: './icon.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+            };
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/manifest+json' }));
+            a.download = 'manifest.json';
+            a.click();
+        };
+
+        window.importSongsJsonFile = async function(file) {
+            if (!file) return;
+            try {
+                const parsed = JSON.parse(await file.text());
+                const list = Array.isArray(parsed) ? parsed : parsed?.songs;
+                if (!Array.isArray(list)) throw new Error('Invalid');
+                state.songs = list;
+                saveSongsLocally();
+                window.renderLibrary();
+                window.closeModal('modal-settings');
+                showToast(`Načteno ${list.length} písní`);
+                await pushSongsToGitHubQuietly();
+            } catch (e) {
+                showToast('Soubor songs.json nemá platný formát');
+            }
+        };
+
+        // =====================================================================
+        // 15. BOOTSTRAP
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLocalState();
+            applyThemeAndTypography();
+            initAppIcon();
+            if (state.gh.owner && state.gh.repo && state.gh.token) {
+                setSyncIndicator('GitHub nastaven', true);
+            }
+            window.renderLibrary();
+            loadStaticSongsJsonIfAvailable();
+        });
+    </script>
+</body>
+</html>

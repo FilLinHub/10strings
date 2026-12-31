@@ -1,0 +1,18 @@
+{
+  "name": "10strings — Domácí zpěvník",
+  "short_name": "10strings",
+  "description": "Domácí zpěvník na 6 a 4 struny",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#F6F3EC",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
