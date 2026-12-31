@@ -1,6 +1,6 @@
 {
   "app": "10strings",
-  "updatedAt": "2026-12-31T15:05:33.994Z",
+  "updatedAt": "2026-12-31T20:36:25.177Z",
   "songs": [
     {
       "id": "song-nirvana-where-did-you-sleep",
@@ -53,9 +53,9 @@
       "capo": "",
       "content": "C          G       Dm           F         C\n1. Nad stádem koní-í-í-í, podkovy zvoní, zvoní.\n              G        Dm           F         C\n   Černý vůz vlečou-o-o-ou a slzy tečou a já volám...\n\n   C          G         Dm              F              C\n2. Tak neplač mů-ůj kamaráde, náhoda je blbec, když  krade.\n               G             Dm                F\n   Je tuhý jak veka a řeka ho splaví, máme ho rá-á-di...\n\n            B       F       G   C\nRef: No tak có, tak có, tak có.\n\n   C          G              Dm              F         C\n3. Vždycky si přá-ál, až bude popel, i s kytaro-o-ou-ou.\n              G                Dm           F         C\n   Vodou ať plavou, jen žádný hotel, s křížkem nad hlavou\n\n   C          G                Dm           F         C\n4. Až najdeš místo, kde je ten pramen a kámen co praská-á-á.\n              G                Dm           F\n    Budeš mít jisto, patří sem popel a každá láska...\n\n             B       F       G   C\nRef: No tak có, tak có, tak có.\n\n   C          G       Dm           F         C\n5. Nad stádem koní-í-í-í, podkovy zvoní, zvoní.\n              G        Dm           F         C\n   Černý vůz vlečou-o-o-ou a slzy tečou a já volám...\n    C          G       Dm            F         C\n   Vysyp ten popel kamaráde, do bílé vody, vody.\n              G         Dm         F\n   Vyhasnul kotel a náhoda je, štěstí od podkovy.\n\n F\n hejá he, jáhe já\n\n             C     G     F           C     G    F\n6. Vysyp ten popel kamaráde, do bílé vody, do vody,\n          C       G        Dm                 F\n   vyhasnul kotel a náhoda je, štěstí od podkovy.",
       "sourceUrl": "https://pisnicky-akordy.cz/buty/nad-stadem-koni",
-      "likedF": false,
+      "likedF": true,
       "likedJ": false,
-      "updatedAt": "2026-12-31T15:05:33.557Z"
+      "updatedAt": "2026-12-31T15:05:34.371Z"
     },
     {
       "id": "song-1798711974789-pn65",
@@ -89,6 +89,17 @@
       "likedF": false,
       "likedJ": false,
       "updatedAt": "2026-12-31T15:00:00.542Z"
+    },
+    {
+      "id": "song-1798749384649-tonx",
+      "artist": "Depeche Mode",
+      "title": "Ghost Again",
+      "capo": "",
+      "sourceUrl": "",
+      "content": "Intro: C D Bm Em D x4\n\nC   D       Bmi\nWasted feelings\n    Emi D    C\nBroken meanings\n     D        Bmi\nTime is fleeting\n      Emi D     C\nSee what it brings\n\nPre-Chorus:\n       D                Bmi           Emi   D C\n    Hellos, goodbyes, a thousand midnights\n            D              Bmi   Emi D\n    Lost in sleepless lullabies\n\nChorus:\n    C    D         Bmi\n    Heavenʼs dreaming\n                Emi           D     C\n    Thoughtless thoughts, my friends\n            D            Bmi    Emi D\n    We know weʼll be ghosts again\n\nInstrumental: C D Bm Em D x2\n\nC    D       Bmi\nSundays shining\n    Emi D   C\nSilver linings\n       D      Bmi\nWeightless hours\n    Emi D    C\nAll my flowers\n\nPre-Chorus:\n      D                 Bmi               Emi D C\n    A place to hide the tears that you cried\n         D         Bmi      Emi D C\n    Everybody says goodbye\n\nChorus:\n          D        Bmi\n    Faith is sleeping\n           Emi     D  C\n    Lovers in the end\n            D             Bmi   Emi D\n    Whisper weʼll be ghosts again\n\nInstrumental: C D Bm Em D x2\n\nChorus:\n    C    D         Bmi\n    Heavenʼs dreaming\n                Emi           D     C\n    Thoughtless thoughts, my friends\n            D            Bmi    Emi D C\n    We know weʼll be ghosts again\n\n          D        Bmi\n    Faith is sleeping\n           Emi     D  C\n    Lovers in the end\n            D             Bmi   Emi D C\n    Whisper weʼll be ghosts again\n\nCoda: C D Bm Em D x4",
+      "likedF": false,
+      "likedJ": false,
+      "updatedAt": "2026-12-31T20:36:24.649Z"
     }
   ]
 }
