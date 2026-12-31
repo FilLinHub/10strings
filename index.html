@@ -355,7 +355,10 @@
                     </a>
                 </div>
 
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" onclick="window.fixGluedChordsOnCurrentSong()" class="text-xs font-semibold px-3 py-1 rounded-full hairline-box cursor-pointer transition active:scale-95" style="color: var(--chord); background-color: var(--surface-elevated);" title="Rozlepí slepené akordy jako EmDEm nebo DEm a uloží do GitHubu">
+                        ✨ Opravit slepené akordy
+                    </button>
                     <button type="button" onclick="window.editCurrentSong()" class="text-xs font-medium px-3 py-1 rounded-full hairline-box cursor-pointer" style="color: var(--ink-muted);">
                         Upravit
                     </button>
@@ -407,57 +410,48 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- FLOATING BOTTOM-RIGHT CHORD REFERENCE BUTTON (UKULELE & GUITAR)       -->
+    <!-- FLOATING CHORD REFERENCE BUTTON (BOTTOM-RIGHT CORNER)                 -->
     <!-- ===================================================================== -->
-    <button id="fab-chords" type="button" onclick="window.openChordModal()" aria-label="Ukázka akordů pro ukulele a kytaru"
-        class="fixed right-4 sm:right-6 fab-safe-bottom z-40 rounded-full shadow-lg flex items-center justify-center cursor-pointer transition active:scale-90"
-        style="width: 54px; height: 54px; background-color: var(--ink); color: var(--bg); box-shadow: 0 10px 28px rgba(0,0,0,0.2);">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-            <rect x="5" y="4" width="14" height="16" rx="1.5"></rect>
-            <line x1="5" y1="6.2" x2="19" y2="6.2" stroke-width="2.4"></line>
-            <line x1="9.6" y1="4" x2="9.6" y2="20"></line>
-            <line x1="14.3" y1="4" x2="14.3" y2="20"></line>
-            <line x1="5" y1="11" x2="19" y2="11"></line>
-            <line x1="5" y1="15.5" x2="19" y2="15.5"></line>
-            <circle cx="14.3" cy="8.7" r="1.6" fill="currentColor" stroke="none"></circle>
-            <circle cx="9.6" cy="13.2" r="1.6" fill="currentColor" stroke="none"></circle>
+    <button id="fab-chords" type="button" onclick="window.openChordModal()" aria-label="Přehled akordů pro ukulele a kytaru"
+        class="fixed right-4 sm:right-6 fab-safe-bottom z-40 h-12 px-4 rounded-full hairline-box shadow-lg flex items-center gap-2 cursor-pointer transition active:scale-95"
+        style="background-color: var(--surface-elevated); color: var(--ink);">
+        <svg class="w-4 h-4" style="color: var(--chord);" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="14" height="16" rx="1.5"></rect>
+            <line x1="3" y1="8.3" x2="17" y2="8.3"></line>
+            <line x1="3" y1="13.6" x2="17" y2="13.6"></line>
+            <line x1="7.6" y1="3" x2="7.6" y2="19"></line>
+            <line x1="12.3" y1="3" x2="12.3" y2="19"></line>
+            <circle cx="12.3" cy="5.7" r="1.6" fill="currentColor"></circle>
+            <circle cx="7.6" cy="11" r="1.6" fill="currentColor"></circle>
         </svg>
+        <span class="text-xs font-semibold tracking-wide">Akordy</span>
     </button>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 1: STRUCTURED CHORD DIRECTORY (UKULELE + GUITAR + SIDE-BY-SIDE) -->
+    <!-- MODAL 1: STRUCTURED UKULELE & GUITAR CHORD REFERENCE                  -->
     <!-- ===================================================================== -->
     <div id="modal-chords" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" style="background-color: var(--overlay);" onclick="if(event.target===this) window.closeModal('modal-chords')">
-        <div class="animate-sheet w-full max-w-2xl max-h-[88dvh] rounded-t-3xl sm:rounded-3xl hairline-box flex flex-col overflow-hidden" style="background-color: var(--bg);">
-            <div class="px-5 pt-4 pb-3 hairline-b flex flex-col gap-3" style="background-color: var(--surface-elevated);">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="text-lg font-bold leading-tight">Přehled akordů</h3>
-                        <p class="text-xs mt-0.5" style="color: var(--ink-muted);">Filip — Ukulele (G·C·E·A) &amp; Jarunka — Kytara (E·A·D·G·H·E)</p>
+        <div class="animate-sheet w-full max-w-3xl max-h-[88dvh] rounded-t-3xl sm:rounded-3xl hairline-box flex flex-col overflow-hidden" style="background-color: var(--bg);">
+            <div class="px-5 py-4 hairline-b flex flex-wrap items-center justify-between gap-3" style="background-color: var(--surface-elevated);">
+                <div>
+                    <h3 class="text-base font-bold">Hmaty akordů</h3>
+                    <p class="text-[11px]" style="color: var(--ink-muted);">Filip: Ukulele (G·C·E·A) • Jarunka: Kytara (E·A·D·G·H·E)</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center rounded-full hairline-box p-0.5 text-xs" style="background-color: var(--surface);">
+                        <button type="button" data-inst-btn="UKU" onclick="window.setChordInstrument('UKU')" class="px-2.5 py-1 rounded-full font-semibold cursor-pointer">Ukulele</button>
+                        <button type="button" data-inst-btn="GIT" onclick="window.setChordInstrument('GIT')" class="px-2.5 py-1 rounded-full font-semibold cursor-pointer">Kytara</button>
+                        <button type="button" data-inst-btn="BOTH" onclick="window.setChordInstrument('BOTH')" class="px-2.5 py-1 rounded-full font-semibold cursor-pointer">Oba</button>
                     </div>
                     <button type="button" onclick="window.closeModal('modal-chords')" class="w-9 h-9 rounded-full hairline-box flex items-center justify-center text-sm cursor-pointer">✕</button>
                 </div>
-
-                <!-- 3-Way Instrument Switcher -->
-                <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl hairline-box text-xs font-semibold" style="background-color: var(--surface);">
-                    <button type="button" id="inst-uku" onclick="window.setChordInstrument('UKU')" class="py-2 px-1 rounded-xl cursor-pointer transition truncate">
-                        Ukulele (G·C·E·A)
-                    </button>
-                    <button type="button" id="inst-git" onclick="window.setChordInstrument('GIT')" class="py-2 px-1 rounded-xl cursor-pointer transition truncate">
-                        Kytara (E·A·D·G·H·E)
-                    </button>
-                    <button type="button" id="inst-both" onclick="window.setChordInstrument('BOTH')" class="py-2 px-1 rounded-xl cursor-pointer transition truncate">
-                        Oba vedle sebe
-                    </button>
-                </div>
             </div>
-
-            <div id="chord-directory-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-6 pb-10"></div>
+            <div id="chord-modal-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-6 pb-10"></div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 2: SAFE CLOUDFLARE-PROOF URL + 1-TAP CLIPBOARD SONG IMPORTER    -->
+    <!-- MODAL 2: PRO URL + HTML CLIPBOARD + iOS SHORTCUT SONG IMPORTER        -->
     <!-- ===================================================================== -->
     <div id="modal-editor" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" style="background-color: var(--overlay);" onclick="if(event.target===this) window.closeModal('modal-editor')">
         <div class="animate-sheet w-full max-w-2xl max-h-[92dvh] rounded-t-3xl sm:rounded-3xl hairline-box flex flex-col overflow-hidden" style="background-color: var(--bg);">
@@ -469,32 +463,39 @@
             <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 pb-10">
                 <input type="hidden" id="edit-song-id" value="">
 
-                <!-- Safe 2-Step iPhone URL + Clipboard Importer (Zero Cloudflare block, zero external proxies!) -->
+                <!-- Pro 3-Way Importer: Direct URL Worker + Rich HTML Clipboard + Safari Fallback -->
                 <div class="p-3.5 rounded-2xl hairline-box space-y-2.5" style="background-color: var(--surface);">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <label class="text-xs font-semibold">Vložit z odkazu (bez blokace Cloudflare)</label>
-                        <span class="text-[11px]" style="color: var(--ink-muted);">pisnicky-akordy.cz, Ultimate Guitar…</span>
+                        <label class="text-xs font-semibold">Import z URL nebo HTML schránky</label>
+                        <span class="text-[11px]" style="color: var(--ink-muted);">kytario.com, pisnicky-akordy.cz, velkyzpevnik.cz…</span>
                     </div>
 
-                    <input id="import-url-input" type="url" oninput="window.handleUrlSlugParse(this.value)"
-                        placeholder="https://pisnicky-akordy.cz/nirvana/where-did-you-sleep-last-night"
-                        class="w-full h-11 px-3.5 rounded-xl hairline-box focus:outline-none"
-                        style="background-color: var(--surface-elevated); color: var(--ink);">
+                    <div class="flex gap-2">
+                        <input id="import-url-input" type="url" oninput="window.handleUrlSlugParse(this.value)"
+                            placeholder="https://kytario.com/… nebo pisnicky-akordy.cz/…"
+                            class="flex-1 h-11 px-3.5 rounded-xl hairline-box focus:outline-none"
+                            style="background-color: var(--surface-elevated); color: var(--ink);">
+                        <button id="btn-fetch-url" type="button" onclick="window.fetchSongDirectlyFromUrl()"
+                            class="h-11 px-4 rounded-xl text-xs font-semibold cursor-pointer transition active:scale-95 shrink-0"
+                            style="background-color: var(--ink); color: var(--bg);">
+                            Načíst z URL
+                        </button>
+                    </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <button type="button" onclick="window.openSourceUrlInBrowser()"
                             class="h-10 px-3 rounded-xl hairline-box text-xs font-semibold cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5"
                             style="background-color: var(--surface-elevated); color: var(--ink);">
-                            <span>1. Otevřít odkaz v prohlížeči ↗</span>
+                            <span>↗ Otevřít zdroj v Safari</span>
                         </button>
                         <button type="button" onclick="window.pasteAndCleanFromClipboard()"
-                            class="h-10 px-3 rounded-xl text-xs font-semibold cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5"
-                            style="background-color: var(--ink); color: var(--bg);">
-                            <span>2. Vložit zkopírovaný text ze schránky</span>
+                            class="h-10 px-3 rounded-xl hairline-box text-xs font-semibold cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5"
+                            style="background-color: var(--surface-elevated); color: var(--chord); border-color: var(--chord);">
+                            <span>📋 Vložit ze schránky (HTML + akordy)</span>
                         </button>
                     </div>
                     <p id="import-status-msg" class="text-[11px] leading-relaxed" style="color: var(--ink-muted);">
-                        Vlož URL (automaticky vyplní interpreta a název), otevři stránku v Safari, zkopíruj text s akordy a klepni na krok 2.
+                        Klikni na <strong>Načíst z URL</strong> (vyžaduje Worker v ⚙), nebo zkopíruj píseň na webu a klikni na <strong>📋 Vložit ze schránky (HTML + akordy)</strong> — zachová přesné pozice <code>&lt;span&gt;</code> akordů z Kytaria!
                     </p>
                 </div>
 
@@ -502,13 +503,13 @@
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                     <div class="sm:col-span-5">
                         <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">Interpret</label>
-                        <input id="edit-artist" type="text" placeholder="např. Nirvana"
+                        <input id="edit-artist" type="text" placeholder="např. Tradiční / Nirvana"
                             class="w-full h-11 px-3.5 rounded-xl hairline-box focus:outline-none"
                             style="background-color: var(--surface-elevated); color: var(--ink);">
                     </div>
                     <div class="sm:col-span-5">
                         <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">Název písně</label>
-                        <input id="edit-title" type="text" placeholder="např. Where Did You Sleep Last Night"
+                        <input id="edit-title" type="text" placeholder="např. Tete Pawa"
                             class="w-full h-11 px-3.5 rounded-xl hairline-box focus:outline-none"
                             style="background-color: var(--surface-elevated); color: var(--ink);">
                     </div>
@@ -522,14 +523,14 @@
 
                 <!-- Lyrics & Chords Textarea + Live Alignment Preview -->
                 <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs font-medium" style="color: var(--ink-muted);">Text a akordy (řádky akordů nad slovy nebo [Ami] v textu)</label>
+                    <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
+                        <label class="text-xs font-medium" style="color: var(--ink-muted);">Text a akordy (podporuje <code>[Emi]slovo</code> i akordy nad řádkem)</label>
                         <button type="button" onclick="window.cleanPastedContent()" class="text-xs font-semibold underline underline-offset-4 cursor-pointer" style="color: var(--chord);">
-                            Vyčistit reklamy a zarovnat
+                            ✨ Opravit slepené akordy &amp; vyčistit
                         </button>
                     </div>
                     <textarea id="edit-content" rows="9" oninput="window.updateEditorLivePreview()"
-                        placeholder="E                A          G        H7&#10;My girl, my girl, don't lie to me..."
+                        placeholder="[Emi]Krásný velký [D]pták, letí daleko [Emi]vysoko..."
                         class="w-full p-3.5 rounded-2xl hairline-box text-sm leading-relaxed focus:outline-none font-mono"
                         style="background-color: var(--surface-elevated); color: var(--ink);"></textarea>
                 </div>
@@ -537,7 +538,7 @@
                 <!-- Live Aligned Preview in Montserrat -->
                 <div id="editor-preview-wrap" class="hidden p-3.5 rounded-2xl hairline-box space-y-2" style="background-color: var(--surface);">
                     <div class="text-[11px] uppercase tracking-wider font-semibold" style="color: var(--ink-muted);">Živý náhled zarovnání akordů (Montserrat)</div>
-                    <div id="editor-live-preview" class="font-montserrat text-sm max-h-44 overflow-y-auto pt-1"></div>
+                    <div id="editor-live-preview" class="font-montserrat text-sm max-h-48 overflow-y-auto pt-1"></div>
                 </div>
 
                 <!-- Likes F & J + Save / Delete -->
@@ -592,7 +593,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <div>
                             <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">GitHub uživatel</label>
-                            <input id="gh-owner" type="text" placeholder="filip-kina"
+                            <input id="gh-owner" type="text" placeholder="FilLinHub"
                                 class="w-full h-10 px-3 rounded-xl hairline-box focus:outline-none"
                                 style="background-color: var(--surface-elevated); color: var(--ink);">
                         </div>
@@ -626,6 +627,53 @@
                         </button>
                     </div>
                     <p id="gh-sync-feedback" class="text-xs leading-relaxed" style="color: var(--ink-muted);"></p>
+                </div>
+
+                <!-- Optional Direct URL Fetcher (Cloudflare Worker) + iOS Shortcut Guide -->
+                <div class="pt-4 hairline-t space-y-3">
+                    <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Přímé stahování z URL &amp; iOS Zkratka</div>
+                    <div>
+                        <label class="block text-xs font-medium mb-1" style="color: var(--ink-muted);">URL vlastního stahovače (Cloudflare Worker — volitelné)</label>
+                        <div class="flex gap-2">
+                            <input id="worker-url-input" type="url" placeholder="https://10strings-fetch.tvuj-ucet.workers.dev"
+                                class="flex-1 h-10 px-3 rounded-xl hairline-box focus:outline-none"
+                                style="background-color: var(--surface-elevated); color: var(--ink);">
+                            <button type="button" onclick="window.saveWorkerUrl()" class="px-4 h-10 rounded-xl text-xs font-semibold cursor-pointer shrink-0" style="background-color: var(--ink); color: var(--bg);">
+                                Uložit
+                            </button>
+                        </div>
+                    </div>
+
+                    <details class="rounded-2xl hairline-box p-3.5 text-xs space-y-2.5" style="background-color: var(--surface-elevated);">
+                        <summary class="font-semibold cursor-pointer select-none">Návod: 15řádkový Cloudflare Worker &amp; iOS Zkratka ze Safari</summary>
+                        <div class="pt-2 space-y-2 leading-relaxed" style="color: var(--ink-muted);">
+                            <p><strong>A) Vlastní URL stahovač na 1 klik (zdarma za 1 minutu):</strong><br>
+                            Na <code>dash.cloudflare.com</code> otevři <em>Workers &amp; Pages → Create Worker</em>, vlož tento kód, klikni na <em>Deploy</em> a výslednou adresu vlož do pole výše:</p>
+                            <div class="relative">
+                                <pre id="worker-snippet-code" class="p-3 rounded-xl text-[11px] overflow-x-auto font-mono" style="background-color: var(--surface); color: var(--ink);">export default {
+  async fetch(req) {
+    const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,OPTIONS" };
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+    const target = new URL(req.url).searchParams.get("url");
+    if (!target) return new Response("Missing url", { status: 400, headers: cors });
+    const res = await fetch(target, {
+      headers: { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1" }
+    });
+    return new Response(await res.text(), { headers: { ...cors, "Content-Type": "text/plain; charset=utf-8" } });
+  }
+};</pre>
+                                <button type="button" onclick="window.copyWorkerSnippet()" class="mt-1.5 px-3 py-1.5 rounded-full hairline-box text-[11px] font-semibold cursor-pointer" style="color: var(--ink);">
+                                    Kopírovat kód Workeru
+                                </button>
+                            </div>
+                            <p class="pt-1"><strong>B) iOS Zkratka přímo v Safari (Sdílet → 10strings):</strong><br>
+                            V aplikaci <em>Zkratky (Shortcuts)</em> na iPhonu vytvoř novou zkratku zapnutou v <em>Listu sdílení (Webové stránky Safari)</em> se 3 kroky:<br>
+                            1. <em>Načíst obsah webové stránky</em> → převést na HTML / Text<br>
+                            2. <em>Zakódovat URL</em> (URL Encode)<br>
+                            3. <em>Otevřít URL</em>: <code>https://fillinhub.github.io/10strings/#import=[Zakódovaná URL]</code><br>
+                            Zpěvník se sám otevře s čistě rozparsovanými akordy připravenými k uložení!</p>
+                        </div>
+                    </details>
                 </div>
 
                 <!-- Downloadable PWA Files for GitHub Pages -->
@@ -678,9 +726,30 @@
 
     <script>
         // =====================================================================
-        // 1. PRELOADED STARTER SONGS (NIRVANA, PRIESSNITZ, SKOUMAL, SCORPIONS)
+        // 1. PRELOADED STARTER SONGS (NIRVANA, PRIESSNITZ, SKOUMAL, SCORPIONS, TETE PAWA)
         // =====================================================================
         const STARTER_SONGS = [
+            {
+                id: 'song-tete-pawa',
+                artist: 'Tradiční',
+                title: 'Tete Pawa',
+                capo: '',
+                likedF: true,
+                likedJ: true,
+                sourceUrl: 'https://kytario.com',
+                updatedAt: '2026-12-31T09:20:00Z',
+                content: `1.
+[Emi]Krásný velký [D]pták, letí daleko [Emi]vysoko,
+letí, letí [D]daleko, [Emi]vysoko
+[Emi]Krásný velký [D]pták, letí daleko [Emi]vysoko,
+letí, letí [D]daleko, [Emi]vysoko
+letí, letí [D]daleko, [Emi]vysoko
+
+2.
+[Emi]Bílý jestřáb, [D]letí daleko [Emi]vysoko,
+letí, letí [D]daleko, [Emi]vysoko
+letí, letí [D]daleko, [Emi]vysoko`
+            },
             {
                 id: 'song-nirvana-where-did-you-sleep',
                 artist: 'Nirvana',
@@ -889,6 +958,7 @@ In the wind of change`
             scrollSpeedIdx: 0,
             editorLikedF: false,
             editorLikedJ: false,
+            workerUrl: '',
             gh: { owner: '', repo: '10strings', branch: 'main', token: '', lastSha: '' }
         };
 
@@ -902,6 +972,7 @@ In the wind of change`
                     state.showGuides = p.showGuides !== undefined ? Boolean(p.showGuides) : true;
                     state.chordInstrument = p.chordInstrument || 'BOTH';
                     state.fontSize = Math.min(24, Math.max(13, Number(p.fontSize) || 16));
+                    state.workerUrl = p.workerUrl || '';
                 }
                 const rawGh = localStorage.getItem(STORAGE_GH) || localStorage.getItem('tenstrings_github_v1');
                 if (rawGh) {
@@ -916,10 +987,6 @@ In the wind of change`
                     const parsed = JSON.parse(rawSongs);
                     if (Array.isArray(parsed) && parsed.length > 0) {
                         state.songs = parsed;
-                        // Ensure Nirvana is available if upgrading from v1 starter set
-                        if (!state.songs.some(s => s.id === 'song-nirvana-where-did-you-sleep' || /where did you sleep/i.test(s.title))) {
-                            state.songs.unshift(JSON.parse(JSON.stringify(STARTER_SONGS[0])));
-                        }
                         return;
                     }
                 }
@@ -938,59 +1005,85 @@ In the wind of change`
                     dusk: state.dusk,
                     showGuides: state.showGuides,
                     chordInstrument: state.chordInstrument,
-                    fontSize: state.fontSize
+                    fontSize: state.fontSize,
+                    workerUrl: state.workerUrl
                 }));
             } catch (e) {}
         }
 
         // =====================================================================
-        // 4. MINIMALIST 6 + 4 STRINGS ICON GENERATOR
+        // 4. MINIMALIST 6 + 4 STRINGS PWA ICON GENERATOR
         // =====================================================================
-        const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-            <rect width="512" height="512" rx="112" fill="#F6F3EC"/>
-            <rect x="22" y="22" width="468" height="468" rx="92" fill="none" stroke="#DFD8CA" stroke-width="4"/>
-            <g stroke="#1F1E1B" stroke-opacity="0.32" stroke-width="3">
-                <line x1="104" y1="74" x2="104" y2="438"/>
-                <line x1="126" y1="74" x2="126" y2="438"/>
-                <line x1="148" y1="74" x2="148" y2="438"/>
-                <line x1="170" y1="74" x2="170" y2="438"/>
-                <line x1="192" y1="74" x2="192" y2="438"/>
-                <line x1="214" y1="74" x2="214" y2="438"/>
-            </g>
-            <g stroke="#9A4B32" stroke-opacity="0.58" stroke-width="3.5">
-                <line x1="316" y1="74" x2="316" y2="438"/>
-                <line x1="346" y1="74" x2="346" y2="438"/>
-                <line x1="376" y1="74" x2="376" y2="438"/>
-                <line x1="406" y1="74" x2="406" y2="438"/>
-            </g>
-            <circle cx="256" cy="256" r="106" fill="#F6F3EC" stroke="#1F1E1B" stroke-width="4"/>
-            <text x="252" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="102" font-weight="500" fill="#1F1E1B" letter-spacing="-3">10</text>
-        </svg>`;
-
         let generatedIconDataUrl = '';
+
         function initAppIcon() {
-            const img = new Image();
-            const blob = new Blob([ICON_SVG], { type: 'image/svg+xml;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            img.onload = () => {
+            try {
                 const canvas = document.createElement('canvas');
                 canvas.width = 512;
                 canvas.height = 512;
-                canvas.getContext('2d').drawImage(img, 0, 0, 512, 512);
-                URL.revokeObjectURL(url);
-                try {
-                    generatedIconDataUrl = canvas.toDataURL('image/png');
-                    document.getElementById('dynamic-favicon').href = generatedIconDataUrl;
-                    document.getElementById('dynamic-apple-icon').href = generatedIconDataUrl;
-                } catch (e) {}
-            };
-            img.src = url;
+                const ctx = canvas.getContext('2d');
+
+                // Warm raw linen background
+                ctx.fillStyle = '#F6F3EC';
+                ctx.fillRect(0, 0, 512, 512);
+
+                // Subtle frame
+                ctx.strokeStyle = '#DFD8CA';
+                ctx.lineWidth = 10;
+                ctx.strokeRect(28, 28, 456, 456);
+
+                // Left 6 subtle guitar strings (terracotta) & right 4 ukulele strings (slate blue)
+                ctx.lineWidth = 2.5;
+                for (let i = 0; i < 6; i++) {
+                    const x = 96 + i * 24;
+                    ctx.strokeStyle = 'rgba(154, 75, 50, 0.28)';
+                    ctx.beginPath();
+                    ctx.moveTo(x, 76);
+                    ctx.lineTo(x, 436);
+                    ctx.stroke();
+                }
+                for (let i = 0; i < 4; i++) {
+                    const x = 324 + i * 28;
+                    ctx.strokeStyle = 'rgba(61, 90, 108, 0.30)';
+                    ctx.beginPath();
+                    ctx.moveTo(x, 76);
+                    ctx.lineTo(x, 436);
+                    ctx.stroke();
+                }
+
+                // Calm centered circular medallion with "10" monogram
+                ctx.fillStyle = '#FAF8F3';
+                ctx.beginPath();
+                ctx.arc(256, 256, 108, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#DFD8CA';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                ctx.fillStyle = '#1F1E1B';
+                ctx.font = '600 104px Georgia, serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('10', 256, 252);
+
+                ctx.fillStyle = '#9A4B32';
+                ctx.font = '600 22px Montserrat, -apple-system, sans-serif';
+                ctx.fillText('STRINGS', 256, 322);
+
+                generatedIconDataUrl = canvas.toDataURL('image/png');
+                const fav = document.getElementById('dynamic-favicon');
+                const appIc = document.getElementById('dynamic-apple-icon');
+                if (fav) fav.href = generatedIconDataUrl;
+                if (appIc) appIc.href = generatedIconDataUrl;
+            } catch (e) {}
         }
 
         // =====================================================================
-        // 5. CZECH & INTERNATIONAL CHORD PARSER + SEMITONE TRANSPOSER
+        // 5. CZECH & INTERNATIONAL CHORD PARSER, GLUED-CHORD SPLITTER (`EmDEm`)
+        //    & SEMITONE TRANSPOSER
         // =====================================================================
-        const CHROMATIC_CZ = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'B', 'H'];
+        const CHROMATIC_CZ = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'B', 'H'];
+        const DIAGRAM_KEY_EQUIV = { 'Eb': 'D#', 'Ab': 'G#' };
         const NOTE_TO_INDEX = {
             'C': 0, 'C#': 1, 'Db': 1, 'Des': 1, 'Cis': 1,
             'D': 2, 'D#': 3, 'Eb': 3, 'Es': 3, 'Dis': 3,
@@ -1001,21 +1094,61 @@ In the wind of change`
             'H': 11, 'Cb': 11
         };
 
-        const CHORD_TOKEN_REGEX = /^([A-H](?:#|b|is|es)?)(m|mi|min|maj7|maj|dim|aug|sus2|sus4|sus|add9|add|\+|°)?(\d+)?(\/[A-H](?:#|b|is|es)?)?$/;
+        const SINGLE_CHORD_CORE_STR = '[A-H](?:#|b|is|es)?(?:mi|m|min|maj7|maj9|maj|dim7?|aug|sus[24]?|add[29]|6|7|9|11|13|\\+|°)*(?:\\/[A-H](?:#|b|is|es)?)?';
+        const CHORD_TOKEN_REGEX = /^([A-H](?:#|b|is|es)?)(mi|m|min|maj7|maj9|maj|dim7?|aug|sus[24]?|add[29]|\+|°)?(6|7|9|11|13)?(\/[A-H](?:#|b|is|es)?)?$/;
+        const GREEDY_CHORD_PREFIX_RX = new RegExp('^(' + SINGLE_CHORD_CORE_STR + ')');
+
+        function stripChordPunct(tok) {
+            return String(tok || '').replace(/^[([{]+|[)\]},.;:]+$/g, '');
+        }
 
         function isChordToken(tok) {
-            const clean = String(tok || '').replace(/^[([{]+|[)\]},.;:]+$/g, '');
-            if (!clean || clean.length > 11) return false;
+            const clean = stripChordPunct(tok);
+            if (!clean || clean.length > 12) return false;
             return CHORD_TOKEN_REGEX.test(clean);
+        }
+
+        function normalizeMinorSuffix(chordStr) {
+            const clean = stripChordPunct(chordStr);
+            const m = clean.match(CHORD_TOKEN_REGEX);
+            if (!m) return clean;
+            let [, root, qual = '', num = '', bass = ''] = m;
+            if (qual === 'm' || qual === 'min') qual = 'mi';
+            return `${root}${qual}${num}${bass}`;
+        }
+
+        /**
+         * Splits glued chord strings like "EmDEm" -> ["Emi", "D", "Emi"],
+         * "DEm" -> ["D", "Emi"], "AmiFG" -> ["Ami", "F", "G"].
+         * Returns array of 2+ normalized chords ONLY if 100% of the word decomposes cleanly.
+         */
+        function splitGluedChords(word) {
+            const clean = stripChordPunct(word);
+            if (!clean || clean.length < 2 || clean.length > 32) return null;
+            if (isChordToken(clean)) return null;
+            // Must begin with an uppercase chord root A-H
+            if (!/^[A-H]/.test(clean)) return null;
+
+            const parts = [];
+            let rest = clean;
+            while (rest.length > 0) {
+                const m = rest.match(GREEDY_CHORD_PREFIX_RX);
+                if (!m || !m[1]) return null;
+                parts.push(normalizeMinorSuffix(m[1]));
+                rest = rest.slice(m[1].length);
+            }
+            return parts.length >= 2 ? parts : null;
         }
 
         function isSectionHeaderLine(trimmed) {
             if (!trimmed) return false;
-            if (/^(sloka|refrén|refren|ref\.|bridge|intro|outro|mezihra|solo|verse|chorus|pre-chorus|interlude|coda)[^a-zA-Z0-9]*\d*:?$/i.test(trimmed)) {
+            if (/^\d+\.$/.test(trimmed)) return true;
+            if (/^(sloka|refrén|refren|ref\.|R:|bridge|intro|outro|mezihra|solo|sólo|verse|chorus|pre-chorus|interlude|coda)[^a-zA-Z0-9]*\d*:?$/i.test(trimmed)) {
                 return true;
             }
-            if (/^\[[^\]]+\]$/.test(trimmed) && !isChordToken(trimmed.slice(1, -1).trim())) {
-                return true;
+            if (/^\[[^\]]+\]$/.test(trimmed)) {
+                const inner = trimmed.slice(1, -1).trim();
+                if (!isChordToken(inner) && !splitGluedChords(inner)) return true;
             }
             return false;
         }
@@ -1025,23 +1158,40 @@ In the wind of change`
             if (!trimmed || isSectionHeaderLine(trimmed) || /:$/.test(trimmed)) return false;
             const tokens = trimmed.split(/\s+/).filter(Boolean);
             if (!tokens.length) return false;
-            const validCount = tokens.filter(t => isChordToken(t) || t === '|' || t === '/' || t === '-' || t === '–' || /^\d+[x×]$/i.test(t)).length;
-            const actualChords = tokens.filter(t => isChordToken(t)).length;
-            return actualChords > 0 && validCount === tokens.length;
+            let chordUnits = 0;
+            for (const t of tokens) {
+                if (isChordToken(t)) {
+                    chordUnits += 1;
+                } else if (splitGluedChords(t)) {
+                    chordUnits += 2;
+                } else if (t === '|' || t === '/' || t === '-' || t === '–' || /^\d+[x×]$/i.test(t) || /^\(\d+[x×]\)$/i.test(t)) {
+                    // valid bar/repeat marker
+                } else {
+                    return false;
+                }
+            }
+            return chordUnits > 0;
         }
 
         function normalizeChordForLookup(rawChord) {
-            const clean = String(rawChord || '').replace(/^[([{]+|[)\]},.;:]+$/g, '').split('/')[0];
-            const m = clean.match(/^([A-H](?:#|b|is|es)?)(m|mi|min|maj7|maj|dim|aug|sus2|sus4|sus|add9)?(\d+)?$/);
+            const clean = stripChordPunct(rawChord).split('/')[0];
+            const m = clean.match(/^([A-H](?:#|b|is|es)?)(mi|m|min|maj7|maj9|maj|dim7?|aug|sus2|sus4|sus|add2|add9)?(6|7|9|11|13)?$/);
             if (!m) return clean;
             let [, root, qual = '', num = ''] = m;
             const idx = NOTE_TO_INDEX[root];
-            if (idx !== undefined) root = CHROMATIC_CZ[idx];
+            if (idx !== undefined) {
+                root = CHROMATIC_CZ[idx];
+                if (DIAGRAM_KEY_EQUIV[root]) root = DIAGRAM_KEY_EQUIV[root];
+            }
             if (qual === 'm' || qual === 'min') qual = 'mi';
             return `${root}${qual}${num}`;
         }
 
         function transposeSingleChord(token, semitones) {
+            const glued = splitGluedChords(token);
+            if (glued) {
+                return glued.map(c => transposeSingleChord(c, semitones)).join(' ');
+            }
             const prefixMatch = token.match(/^[([{]*/);
             const suffixMatch = token.match(/[)\]},.;:]*$/);
             const pre = prefixMatch ? prefixMatch[0] : '';
@@ -1070,11 +1220,18 @@ In the wind of change`
             const found = [];
             const seen = new Set();
             const add = (tok) => {
+                const glued = splitGluedChords(tok);
+                if (glued) {
+                    glued.forEach(add);
+                    return;
+                }
                 const tr = transposeSingleChord(tok, semitones);
-                const normKey = normalizeChordForLookup(tr);
-                if (normKey && !seen.has(normKey)) {
-                    seen.add(normKey);
-                    found.push(normKey);
+                const displayLabel = stripChordPunct(tr).split('/')[0];
+                const lookupKey = normalizeChordForLookup(tr);
+                const key = CHORD_LIBRARY[lookupKey] ? lookupKey : displayLabel;
+                if (key && !seen.has(key)) {
+                    seen.add(key);
+                    found.push(key);
                 }
             };
 
@@ -1083,27 +1240,151 @@ In the wind of change`
                 if (bracketMatches) {
                     bracketMatches.forEach(b => {
                         const inner = b.slice(1, -1).trim();
-                        if (isChordToken(inner)) add(inner);
+                        if (isChordToken(inner) || splitGluedChords(inner)) add(inner);
                     });
                 } else if (isChordOnlyLine(line)) {
                     line.trim().split(/\s+/).forEach(tok => {
-                        if (isChordToken(tok)) add(tok);
+                        if (isChordToken(tok) || splitGluedChords(tok)) add(tok);
                     });
                 }
             });
             return found;
         }
 
+        /**
+         * Distributes an array of split chords evenly across the words of a lyric line
+         * as inline [Chord] markers (e.g. ["Emi","D","Emi"] + "Krásný velký pták, letí daleko vysoko,").
+         */
+        function distributeChordsAcrossLyricAsInline(chordsArr, lyricLine) {
+            const trimmedLyric = String(lyricLine || '').trim();
+            if (!trimmedLyric) return chordsArr.join('   ');
+
+            const wordMatches = [];
+            const wrx = /\S+/g;
+            let wm;
+            while ((wm = wrx.exec(lyricLine)) !== null) {
+                wordMatches.push(wm.index);
+            }
+            if (wordMatches.length === 0) return chordsArr.join('   ');
+
+            const placements = new Map(); // charIdx -> chord[]
+            const nChords = chordsArr.length;
+            const nWords = wordMatches.length;
+
+            chordsArr.forEach((ch, idx) => {
+                let targetWordIdx;
+                if (nChords === 1) {
+                    targetWordIdx = 0;
+                } else if (nWords >= nChords) {
+                    targetWordIdx = Math.min(nWords - 1, Math.round((idx * (nWords - 1)) / (nChords - 1)));
+                } else {
+                    targetWordIdx = Math.min(nWords - 1, idx);
+                }
+                const charPos = wordMatches[targetWordIdx];
+                if (!placements.has(charPos)) placements.set(charPos, []);
+                placements.get(charPos).push(ch);
+            });
+
+            const sortedPositions = Array.from(placements.keys()).sort((a, b) => b - a);
+            let result = lyricLine;
+            for (const pos of sortedPositions) {
+                const tag = placements.get(pos).map(c => `[${c}]`).join(' ');
+                result = result.slice(0, pos) + tag + result.slice(pos);
+            }
+            return result;
+        }
+
+        /**
+         * Permanently repairs glued chords (like EmDEm / DEm) across an entire song text,
+         * converting glued chord lines above lyrics into clean inline [Chord] lines!
+         */
+        function repairGluedChordsInSongText(rawText) {
+            const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+            const out = [];
+            let i = 0;
+
+            while (i < lines.length) {
+                const line = lines[i];
+                const trimmed = line.trim();
+
+                // Fix glued chords inside inline brackets e.g. [EmDEm] -> [Emi] [D] [Emi]
+                if (/\[[^\]]+\]/.test(line)) {
+                    const fixedInline = line.replace(/\[([^\]]+)\]/g, (full, inner) => {
+                        const t = inner.trim();
+                        const sp = splitGluedChords(t);
+                        if (sp) return sp.map(c => `[${c}]`).join(' ');
+                        if (isChordToken(t)) return `[${normalizeMinorSuffix(t)}]`;
+                        return full;
+                    });
+                    out.push(fixedInline);
+                    i++;
+                    continue;
+                }
+
+                if (isChordOnlyLine(line)) {
+                    const rawTokens = trimmed.split(/\s+/).filter(Boolean);
+                    const hadGlued = rawTokens.some(tok => Boolean(splitGluedChords(tok)));
+                    const nextLine = (i + 1 < lines.length) ? lines[i + 1] : '';
+                    const nextTrim = nextLine.trim();
+                    const nextIsLyric = nextTrim.length > 0 && !isChordOnlyLine(nextLine) && !isSectionHeaderLine(nextTrim) && !/\[[^\]]+\]/.test(nextLine);
+
+                    if (hadGlued) {
+                        const expandedChords = [];
+                        rawTokens.forEach(tok => {
+                            const sp = splitGluedChords(tok);
+                            if (sp) expandedChords.push(...sp);
+                            else if (isChordToken(tok)) expandedChords.push(normalizeMinorSuffix(tok));
+                        });
+
+                        if (nextIsLyric && expandedChords.length > 0) {
+                            out.push(distributeChordsAcrossLyricAsInline(expandedChords, nextLine));
+                            i += 2;
+                            continue;
+                        } else if (expandedChords.length > 0) {
+                            out.push(expandedChords.join('   '));
+                            i++;
+                            continue;
+                        }
+                    } else {
+                        // Normalize minor suffix (Em -> Emi) while preserving exact column spacing!
+                        const normLine = line.replace(/\S+/g, tok => isChordToken(tok) ? normalizeMinorSuffix(tok) : tok);
+                        out.push(normLine);
+                        i++;
+                        continue;
+                    }
+                }
+
+                out.push(line);
+                i++;
+            }
+            return out.join('\n');
+        }
+
         // =====================================================================
         // 6. PROPORTIONAL CHORD-OVER-LYRIC ALIGNER FOR MONTSERRAT
-        //    Pairs two-line chord+lyric blocks by character column index so
-        //    every chord stays locked directly above its exact syllable!
         // =====================================================================
         function esc(s) {
             return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
         function pairChordLineWithLyricLine(chordLine, lyricLine, semitones) {
+            const rawTokens = chordLine.trim().split(/\s+/).filter(Boolean);
+            const hasGlued = rawTokens.some(t => Boolean(splitGluedChords(t)));
+
+            // If a chord line had glued chords (e.g. EmDEm above lyric), split & distribute across lyric words!
+            if (hasGlued) {
+                const expanded = [];
+                rawTokens.forEach(t => {
+                    const sp = splitGluedChords(t);
+                    if (sp) expanded.push(...sp);
+                    else if (isChordToken(t)) expanded.push(normalizeMinorSuffix(t));
+                });
+                if (expanded.length > 0) {
+                    const inlineLine = distributeChordsAcrossLyricAsInline(expanded, lyricLine);
+                    return renderInlineBracketLine(inlineLine, semitones);
+                }
+            }
+
             const chordPositions = [];
             const rx = /\S+/g;
             let match;
@@ -1121,7 +1402,6 @@ In the wind of change`
             const paddedLyric = lyricLine.length < maxCol ? lyricLine.padEnd(maxCol, ' ') : lyricLine;
             const pairs = [];
 
-            // Leading lyric text before the first chord column
             if (chordPositions[0].col > 0) {
                 pairs.push({
                     chord: '',
@@ -1149,7 +1429,12 @@ In the wind of change`
         }
 
         function renderInlineBracketLine(line, semitones) {
-            const parts = line.split(/(\[[^\]]+\][^\[]*)/g).filter(Boolean);
+            // Pre-expand any glued bracketed chord like [EmDEm]
+            const normalizedLine = line.replace(/\[([^\]]+)\]/g, (full, inner) => {
+                const sp = splitGluedChords(inner.trim());
+                return sp ? sp.map(c => `[${c}]`).join(' ') : full;
+            });
+            const parts = normalizedLine.split(/(\[[^\]]+\][^\[]*)/g).filter(Boolean);
             const html = parts.map(seg => {
                 const m = seg.match(/^\[([^\]]+)\](.*)$/);
                 if (!m) {
@@ -1201,8 +1486,12 @@ In the wind of change`
                         i += 2;
                         continue;
                     } else {
-                        // Pure instrumental chord row (e.g. Intro: E  A  G  H7)
-                        const tokens = trimmed.split(/\s+/).map(t => isChordToken(t) ? transposeSingleChord(t, semitones) : t);
+                        const tokens = [];
+                        trimmed.split(/\s+/).forEach(t => {
+                            const sp = splitGluedChords(t);
+                            if (sp) sp.forEach(c => tokens.push(transposeSingleChord(c, semitones)));
+                            else tokens.push(isChordToken(t) ? transposeSingleChord(t, semitones) : t);
+                        });
                         out.push(`<div class="instrumental-row">${tokens.map(t => `<span>${esc(t)}</span>`).join('')}</div>`);
                         i++;
                         continue;
@@ -1573,6 +1862,56 @@ In the wind of change`
             refreshReaderContent();
         };
 
+        window.fixGluedChordsOnCurrentSong = async function() {
+            const song = state.songs.find(s => s.id === state.currentSongId);
+            if (!song) return;
+            const repaired = cleanRawSongText(repairGluedChordsInSongText(song.content));
+            song.content = repaired;
+            song.updatedAt = new Date().toISOString();
+            saveSongsLocally();
+            refreshReaderContent();
+            showToast('✨ Slepené akordy rozděleny a uloženy');
+            await pushSongsToGitHubQuietly();
+        };
+
+        // =====================================================================
+        // 10. SONG EDITOR MODAL (CREATE / EDIT / DELETE / LIVE PREVIEW)
+        // =====================================================================
+        function syncEditorLikesUI() {
+            const fBtn = document.getElementById('edit-like-f');
+            const jBtn = document.getElementById('edit-like-j');
+            if (fBtn) {
+                fBtn.className = state.editorLikedF ? 'heart-badge liked-f' : 'heart-badge';
+                fBtn.innerHTML = `${state.editorLikedF ? '♥' : '♡'} F`;
+            }
+            if (jBtn) {
+                jBtn.className = state.editorLikedJ ? 'heart-badge liked-j' : 'heart-badge';
+                jBtn.innerHTML = `${state.editorLikedJ ? '♥' : '♡'} J`;
+            }
+        }
+
+        window.openSongEditor = function(songId = null) {
+            const existing = songId ? state.songs.find(s => s.id === songId) : null;
+            document.getElementById('editor-heading').textContent = existing ? 'Upravit píseň' : 'Přidat píseň';
+            document.getElementById('edit-song-id').value = existing ? existing.id : '';
+            document.getElementById('import-url-input').value = existing?.sourceUrl || '';
+            document.getElementById('edit-artist').value = existing?.artist || '';
+            document.getElementById('edit-title').value = existing?.title || '';
+            document.getElementById('edit-capo').value = existing?.capo || '';
+            document.getElementById('edit-content').value = existing?.content || '';
+            document.getElementById('btn-delete-song').classList.toggle('hidden', !existing);
+
+            state.editorLikedF = Boolean(existing?.likedF);
+            state.editorLikedJ = Boolean(existing?.likedJ);
+            syncEditorLikesUI();
+            window.updateEditorLivePreview();
+            openModal('modal-editor');
+        };
+
+        window.editCurrentSong = function() {
+            if (state.currentSongId) window.openSongEditor(state.currentSongId);
+        };
+
         window.confirmDeleteCurrentSong = function() {
             const song = state.songs.find(s => s.id === state.currentSongId);
             if (!song) return;
@@ -1588,428 +1927,88 @@ In the wind of change`
             openModal('modal-confirm');
         };
 
-        // =====================================================================
-        // 10. UKULELE & GUITAR SVG CHORD DIAGRAM MODAL
-        // =====================================================================
-        function buildFretboardSVG(frets, barreFret, label) {
-            const numStrings = frets.length;
-            const numFrets = 4;
-            const activeFrets = frets.filter(f => f > 0);
-            const maxFret = activeFrets.length ? Math.max(...activeFrets) : 1;
-            const minFret = activeFrets.length ? Math.min(...activeFrets) : 1;
-            const baseFret = maxFret <= 4 ? 1 : minFret;
-
-            const padL = baseFret > 1 ? 22 : 14;
-            const padR = 12;
-            const padT = 22;
-            const padB = 10;
-            const strGap = numStrings === 4 ? 16 : 12.5;
-            const fretGap = 17;
-            const gridW = (numStrings - 1) * strGap;
-            const gridH = numFrets * fretGap;
-            const W = padL + gridW + padR;
-            const H = padT + gridH + padB;
-
-            let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full max-w-[110px] mx-auto block" fill="none" stroke="currentColor">`;
-            svg += `<line x1="${padL}" y1="${padT}" x2="${padL + gridW}" y2="${padT}" stroke-width="${baseFret === 1 ? 3.2 : 1.2}"/>`;
-
-            if (baseFret > 1) {
-                svg += `<text x="${padL - 6}" y="${padT + fretGap * 0.72}" text-anchor="end" font-size="9.5" font-weight="700" fill="currentColor" stroke="none">${baseFret}fr</text>`;
-            }
-
-            for (let f = 1; f <= numFrets; f++) {
-                const y = padT + f * fretGap;
-                svg += `<line x1="${padL}" y1="${y}" x2="${padL + gridW}" y2="${y}" stroke-width="1" stroke-opacity="0.38"/>`;
-            }
-            for (let s = 0; s < numStrings; s++) {
-                const x = padL + s * strGap;
-                svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + gridH}" stroke-width="1.15" stroke-opacity="0.68"/>`;
-            }
-
-            if (barreFret && barreFret >= baseFret && barreFret < baseFret + numFrets) {
-                const firstIdx = frets.findIndex(f => f >= barreFret);
-                let lastIdx = numStrings - 1;
-                for (let i = numStrings - 1; i >= 0; i--) { if (frets[i] >= barreFret) { lastIdx = i; break; } }
-                if (firstIdx !== -1 && lastIdx > firstIdx) {
-                    const relF = barreFret - baseFret + 1;
-                    const cy = padT + (relF - 0.5) * fretGap;
-                    svg += `<line x1="${padL + firstIdx * strGap}" y1="${cy}" x2="${padL + lastIdx * strGap}" y2="${cy}" stroke="var(--chord)" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.85"/>`;
-                }
-            }
-
-            frets.forEach((f, s) => {
-                const x = padL + s * strGap;
-                if (f === -1) {
-                    svg += `<text x="${x}" y="${padT - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" opacity="0.55" stroke="none">×</text>`;
-                } else if (f === 0) {
-                    svg += `<circle cx="${x}" cy="${padT - 8}" r="3" stroke-width="1.3" fill="none" opacity="0.7"/>`;
-                } else {
-                    const rel = f - baseFret + 1;
-                    if (rel >= 1 && rel <= numFrets) {
-                        const cy = padT + (rel - 0.5) * fretGap;
-                        svg += `<circle cx="${x}" cy="${cy}" r="4.5" fill="var(--chord)" stroke="none"/>`;
-                    }
-                }
-            });
-
-            svg += `</svg>`;
-            return `
-                <div class="flex flex-col items-center">
-                    <span class="text-[10px] uppercase tracking-wider mb-0.5 font-medium" style="color: var(--ink-subtle);">${label}</span>
-                    ${svg}
-                </div>`;
-        }
-
-        function renderChordCardHTML(chordName) {
-            const entry = CHORD_LIBRARY[chordName];
-            if (!entry) {
-                return `
-                    <div class="p-3 rounded-2xl hairline-box flex flex-col items-center justify-center text-center" style="background-color: var(--surface-elevated);">
-                        <div class="text-base font-bold" style="color: var(--chord);">${esc(chordName)}</div>
-                        <div class="text-[11px] mt-2" style="color: var(--ink-muted);">Vlastní obrat</div>
-                    </div>`;
-            }
-
-            let diagrams = '';
-            if (state.chordInstrument === 'UKU') {
-                diagrams = buildFretboardSVG(entry.uku, entry.ukuBarre, 'Ukulele');
-            } else if (state.chordInstrument === 'GIT') {
-                diagrams = buildFretboardSVG(entry.git, entry.gitBarre, 'Kytara');
-            } else {
-                diagrams = `<div class="grid grid-cols-2 gap-2 w-full">
-                    ${buildFretboardSVG(entry.uku, entry.ukuBarre, 'Ukulele')}
-                    ${buildFretboardSVG(entry.git, entry.gitBarre, 'Kytara')}
-                </div>`;
-            }
-
-            return `
-                <div class="p-3 rounded-2xl hairline-box flex flex-col items-center" style="background-color: var(--surface-elevated);">
-                    <div class="text-base font-bold mb-1" style="color: var(--chord);">${esc(chordName)}</div>
-                    ${diagrams}
-                </div>`;
-        }
-
-        window.setChordInstrument = function(inst) {
-            state.chordInstrument = inst;
-            savePrefsLocally();
-            renderChordDirectory();
-        };
-
-        function renderChordDirectory() {
-            ['UKU', 'GIT', 'BOTH'].forEach(k => {
-                const btn = document.getElementById('inst-' + k.toLowerCase());
-                const active = state.chordInstrument === k;
-                btn.style.backgroundColor = active ? 'var(--ink)' : 'transparent';
-                btn.style.color = active ? 'var(--bg)' : 'var(--ink-muted)';
-            });
-
-            const gridCols = state.chordInstrument === 'BOTH'
-                ? 'grid-cols-1 sm:grid-cols-2'
-                : 'grid-cols-3 sm:grid-cols-4';
-
-            let html = '';
-
-            if (state.currentSongId) {
-                const song = state.songs.find(s => s.id === state.currentSongId);
-                if (song) {
-                    const songChords = extractUniqueChordsFromSong(song.content, state.transpose);
-                    if (songChords.length > 0) {
-                        html += `
-                            <div>
-                                <div class="flex items-baseline justify-between mb-2.5 pb-1.5 hairline-b">
-                                    <h4 class="text-sm font-bold uppercase tracking-wider">Akordy v této písni</h4>
-                                    <span class="text-[11px] font-medium" style="color: var(--chord);">${state.transpose !== 0 ? `tónina ${state.transpose > 0 ? '+' : ''}${state.transpose}` : esc(song.title)}</span>
-                                </div>
-                                <div class="grid ${gridCols} gap-2.5">
-                                    ${songChords.map(renderChordCardHTML).join('')}
-                                </div>
-                            </div>`;
-                    }
-                }
-            }
-
-            const sections = [
-                { title: 'Dur', keys: ['C', 'D', 'E', 'F', 'G', 'A', 'H', 'B', 'F#'] },
-                { title: 'Moll', keys: ['Emi', 'Ami', 'Dmi', 'Hmi', 'F#mi', 'C#mi', 'Gmi', 'Cmi', 'Fmi'] },
-                { title: 'Sedmičkové & Ostatní', keys: ['C7', 'D7', 'E7', 'G7', 'A7', 'H7', 'Fmaj7', 'Cmaj7', 'Amaj7', 'Dsus4', 'Asus2', 'Ami7', 'Dmi7', 'Emi7'] }
-            ];
-
-            sections.forEach(sec => {
-                html += `
-                    <div>
-                        <h4 class="text-sm font-bold uppercase tracking-wider mb-2.5 pb-1.5 hairline-b" style="color: var(--ink-muted);">${sec.title}</h4>
-                        <div class="grid ${gridCols} gap-2.5">
-                            ${sec.keys.map(renderChordCardHTML).join('')}
-                        </div>
-                    </div>`;
-            });
-
-            document.getElementById('chord-directory-body').innerHTML = html;
-        }
-
-        window.openChordModal = function() {
-            renderChordDirectory();
-            openModal('modal-chords');
-        };
-
-        // =====================================================================
-        // 11. SAFE CLOUDFLARE-PROOF URL SLUG PARSER & 1-TAP CLIPBOARD CLEANER
-        //     Zero external proxies! Parses Artist & Title from URL immediately
-        //     and cleans copied song text from Safari clipboard in 1 tap.
-        // =====================================================================
-        function slugToTitleCase(slug) {
-            return String(slug || '')
-                .replace(/-(ukulele|chords|tabs|tab|akordy|ver-\d+|\d{4,})$/gi, '')
-                .replace(/-(ukulele|chords|tabs|tab|akordy)$/gi, '')
-                .split('-')
-                .filter(Boolean)
-                .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-                .join(' ');
-        }
-
-        window.handleUrlSlugParse = function(rawUrl) {
-            const trimmed = String(rawUrl || '').trim();
-            if (!/^https?:\/\//i.test(trimmed)) return;
-            try {
-                const u = new URL(trimmed);
-                const parts = u.pathname.split('/').filter(Boolean);
-                let artist = '';
-                let title = '';
-
-                if (u.hostname.includes('ultimate-guitar.com')) {
-                    // e.g. /tab/scorpions/wind-of-change-ukulele-1270993
-                    const tabIdx = parts.indexOf('tab');
-                    if (tabIdx !== -1 && parts.length >= tabIdx + 3) {
-                        artist = slugToTitleCase(parts[tabIdx + 1]);
-                        title = slugToTitleCase(parts[tabIdx + 2]);
-                    }
-                } else if (parts.length >= 2) {
-                    // e.g. pisnicky-akordy.cz/nirvana/where-did-you-sleep-last-night
-                    artist = slugToTitleCase(parts[parts.length - 2]);
-                    title = slugToTitleCase(parts[parts.length - 1]);
-                }
-
-                const artistInput = document.getElementById('edit-artist');
-                const titleInput = document.getElementById('edit-title');
-                if (artist && !artistInput.value.trim()) artistInput.value = artist;
-                if (title && !titleInput.value.trim()) titleInput.value = title;
-
-                if (artist || title) {
-                    const msg = document.getElementById('import-status-msg');
-                    msg.textContent = `✓ Rozpoznáno z odkazu: ${artist} — ${title}. Nyní klepni na „1. Otevřít odkaz“, zkopíruj text písně a klepni na krok 2.`;
-                    msg.style.color = 'var(--ink)';
-                }
-            } catch (e) {}
-        };
-
-        window.openSourceUrlInBrowser = function() {
-            const url = document.getElementById('import-url-input').value.trim();
-            const msg = document.getElementById('import-status-msg');
-            if (!url || !/^https?:\/\//i.test(url)) {
-                msg.textContent = 'Nejdřív vlož platný https:// odkaz do pole výše.';
-                msg.style.color = 'var(--chord)';
-                return;
-            }
-            window.handleUrlSlugParse(url);
-            window.open(url, '_blank', 'noopener,noreferrer');
-        };
-
-        function isCloudflareVerificationText(txt) {
-            return /Performing security verification|challenges\.cloudflare\.com|Incompatible browser extension or network configuration|Enable JavaScript and cookies to continue/i.test(txt);
-        }
-
-        function cleanRawSongText(raw) {
-            let txt = String(raw || '')
-                .replace(/\r\n/g, '\n')
-                .replace(/\u00A0/g, ' ')
-                .replace(/\[ch\]/gi, '')
-                .replace(/\[\/ch\]/gi, '')
-                .replace(/\[tab\]/gi, '')
-                .replace(/\[\/tab\]/gi, '');
-
-            const junkLinePatterns = [
-                /^transpozice:?.*$/i,
-                /^tisk(\s*\|\s*stáhnout)?.*$/i,
-                /^stáhnout\s+pdf.*$/i,
-                /^velikost písma.*$/i,
-                /^přidat do (oblíbených|zpěvníku).*$/i,
-                /^hodnocení:.*$/i,
-                /^autor(\s+hudby|\s+textu)?:.*$/i,
-                /^zobrazit\s+akordy.*$/i,
-                /^automatický\s+posun.*$/i,
-                /^difficulty:\s*.*$/i,
-                /^tuning:\s*.*$/i,
-                /^key:\s*.*$/i,
-                /^strumming.*$/i,
-                /^there is no strumming pattern.*$/i,
-                /^by\s+helping\s+ug.*$/i,
-                /^✕$/
-            ];
-
-            const lines = txt.split('\n').map(l => l.replace(/\s+$/, ''));
-            const cleaned = lines.filter(l => !junkLinePatterns.some(rx => rx.test(l.trim())));
-            return cleaned.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-        }
-
-        window.pasteAndCleanFromClipboard = async function() {
-            const msg = document.getElementById('import-status-msg');
-            const area = document.getElementById('edit-content');
-
-            if (!navigator.clipboard || !navigator.clipboard.readText) {
-                msg.textContent = 'Prohlížeč nepovolil přímé čtení schránky — podrž prst v textovém poli níže, zvol „Vložit“ a klepni na „Vyčistit reklamy a zarovnat“.';
-                msg.style.color = 'var(--chord)';
-                area.focus();
-                return;
-            }
-
-            try {
-                const clipText = await navigator.clipboard.readText();
-                if (!clipText || !clipText.trim()) {
-                    msg.textContent = 'Schránka je zatím prázdná. Zkopíruj text s akordy na otevřené stránce.';
-                    msg.style.color = 'var(--chord)';
-                    return;
-                }
-                if (isCloudflareVerificationText(clipText)) {
-                    msg.textContent = 'Ve schránce je text ověření Cloudflare místo písně. Počkej v Safari na načtení písně a zkopíruj samotný text s akordy.';
-                    msg.style.color = 'var(--chord)';
-                    return;
-                }
-
-                area.value = cleanRawSongText(clipText);
-                window.updateEditorLivePreview();
-                msg.textContent = '✓ Text a akordy byly vloženy ze schránky, vyčištěny a zarovnány.';
-                msg.style.color = '#3E7B52';
-                showToast('Vloženo a zarovnáno ze schránky');
-            } catch (e) {
-                msg.textContent = 'Podrž prst přímo v poli „Text a akordy“ níže, dej Vložit a klepni na „Vyčistit reklamy a zarovnat“.';
-                msg.style.color = 'var(--chord)';
-                area.focus();
-            }
-        };
-
-        window.cleanPastedContent = function() {
-            const area = document.getElementById('edit-content');
-            if (isCloudflareVerificationText(area.value)) {
-                area.value = '';
-                window.updateEditorLivePreview();
-                showToast('Odstraněna chybová hláška Cloudflare');
-                return;
-            }
-            area.value = cleanRawSongText(area.value);
-            window.updateEditorLivePreview();
-            showToast('Text vyčištěn a akordy zarovnány');
+        window.toggleEditorLike = function(person) {
+            if (person === 'F') state.editorLikedF = !state.editorLikedF;
+            if (person === 'J') state.editorLikedJ = !state.editorLikedJ;
+            syncEditorLikesUI();
         };
 
         window.updateEditorLivePreview = function() {
             const val = document.getElementById('edit-content').value;
             const wrap = document.getElementById('editor-preview-wrap');
-            const box = document.getElementById('editor-live-preview');
-            if (!val.trim()) {
+            const prev = document.getElementById('editor-live-preview');
+            if (!val || !val.trim()) {
                 wrap.classList.add('hidden');
                 return;
             }
             wrap.classList.remove('hidden');
-            box.innerHTML = renderSheetHTML(val, 0);
+            prev.innerHTML = renderSheetHTML(val, 0);
         };
 
-        // =====================================================================
-        // 12. SONG EDITOR MODAL (ADD / EDIT / DELETE)
-        // =====================================================================
-        window.openSongEditor = function(songToEdit = null) {
-            const delBtn = document.getElementById('btn-delete-song');
-            const msg = document.getElementById('import-status-msg');
-            msg.textContent = 'Vlož URL (automaticky vyplní interpreta a název), otevři stránku v Safari, zkopíruj text s akordy a klepni na krok 2.';
-            msg.style.color = 'var(--ink-muted)';
-
-            if (songToEdit) {
-                document.getElementById('editor-heading').textContent = 'Upravit píseň';
-                document.getElementById('edit-song-id').value = songToEdit.id;
-                document.getElementById('import-url-input').value = songToEdit.sourceUrl || '';
-                document.getElementById('edit-artist').value = songToEdit.artist || '';
-                document.getElementById('edit-title').value = songToEdit.title || '';
-                document.getElementById('edit-capo').value = songToEdit.capo || '';
-                document.getElementById('edit-content').value = songToEdit.content || '';
-                state.editorLikedF = Boolean(songToEdit.likedF);
-                state.editorLikedJ = Boolean(songToEdit.likedJ);
-                delBtn.classList.remove('hidden');
-            } else {
-                document.getElementById('editor-heading').textContent = 'Přidat píseň';
-                document.getElementById('edit-song-id').value = '';
-                document.getElementById('import-url-input').value = '';
-                document.getElementById('edit-artist').value = '';
-                document.getElementById('edit-title').value = '';
-                document.getElementById('edit-capo').value = '';
-                document.getElementById('edit-content').value = '';
-                state.editorLikedF = false;
-                state.editorLikedJ = false;
-                delBtn.classList.add('hidden');
-            }
-            syncEditorLikeUI();
+        window.cleanPastedContent = function() {
+            const area = document.getElementById('edit-content');
+            if (!area.value.trim()) return;
+            area.value = cleanRawSongText(area.value);
             window.updateEditorLivePreview();
-            openModal('modal-editor');
-        };
-
-        window.editCurrentSong = function() {
-            const song = state.songs.find(s => s.id === state.currentSongId);
-            if (song) window.openSongEditor(song);
-        };
-
-        function syncEditorLikeUI() {
-            document.getElementById('edit-like-f').className = state.editorLikedF ? 'heart-badge liked-f' : 'heart-badge';
-            document.getElementById('edit-like-j').className = state.editorLikedJ ? 'heart-badge liked-j' : 'heart-badge';
-        }
-
-        window.toggleEditorLike = function(who) {
-            if (who === 'F') state.editorLikedF = !state.editorLikedF;
-            if (who === 'J') state.editorLikedJ = !state.editorLikedJ;
-            syncEditorLikeUI();
+            showToast('✨ Akordy rozděleny a text vyčištěn');
         };
 
         window.saveSongFromEditor = async function() {
+            const id = document.getElementById('edit-song-id').value;
+            const artist = document.getElementById('edit-artist').value.trim() || 'Ostatní';
             const title = document.getElementById('edit-title').value.trim();
-            const artist = document.getElementById('edit-artist').value.trim() || 'Neznámý interpret';
             const capo = document.getElementById('edit-capo').value.trim();
-            const rawContent = document.getElementById('edit-content').value;
             const sourceUrl = document.getElementById('import-url-input').value.trim();
-            const existingId = document.getElementById('edit-song-id').value;
+            const rawContent = document.getElementById('edit-content').value;
 
-            if (isCloudflareVerificationText(rawContent)) {
-                showToast('Text obsahuje hlášku Cloudflare — vlož prosím skutečný text písně');
+            if (!title) {
+                showToast('Vyplň prosím název písně');
+                document.getElementById('edit-title').focus();
+                return;
+            }
+            if (!rawContent.trim()) {
+                showToast('Vlož text nebo akordy písně');
+                document.getElementById('edit-content').focus();
                 return;
             }
 
-            const content = cleanRawSongText(rawContent);
-            if (!title || !content) {
-                showToast('Vyplň prosím název písně a text s akordy');
-                return;
-            }
+            const cleanedContent = repairGluedChordsInSongText(rawContent.replace(/\r\n/g, '\n').trim());
+            const nowIso = new Date().toISOString();
+            let targetId = id;
 
-            let targetId = existingId;
-            if (existingId) {
-                const s = state.songs.find(x => x.id === existingId);
-                if (s) {
-                    Object.assign(s, {
-                        title, artist, capo, content, sourceUrl,
+            if (id) {
+                const existing = state.songs.find(s => s.id === id);
+                if (existing) {
+                    Object.assign(existing, {
+                        artist,
+                        title,
+                        capo,
+                        sourceUrl,
+                        content: cleanedContent,
                         likedF: state.editorLikedF,
                         likedJ: state.editorLikedJ,
-                        updatedAt: new Date().toISOString()
+                        updatedAt: nowIso
                     });
                 }
             } else {
                 targetId = 'song-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
                 state.songs.push({
                     id: targetId,
-                    title, artist, capo, content, sourceUrl,
+                    artist,
+                    title,
+                    capo,
+                    sourceUrl,
+                    content: cleanedContent,
                     likedF: state.editorLikedF,
                     likedJ: state.editorLikedJ,
-                    updatedAt: new Date().toISOString()
+                    updatedAt: nowIso
                 });
             }
 
             saveSongsLocally();
             window.closeModal('modal-editor');
             window.openSongReader(targetId);
-            showToast('Píseň uložena do zpěvníku');
+            showToast('Píseň uložena');
             await pushSongsToGitHubQuietly();
         };
 
@@ -2032,27 +2031,630 @@ In the wind of change`
         };
 
         // =====================================================================
-        // 13. OFFICIAL GITHUB REST API `songs.json` SYNC
+        // 11. PRO SONG IMPORTER: HTML DOM PARSER (`kytario.com`, `pisnicky-akordy`,
+        //     `velkyzpevnik`, `supermusic`, UG), RICH HTML CLIPBOARD, DIRECT URL
+        //     WORKER & iOS SAFARI `#import=` HANDLER
         // =====================================================================
-        function utf8ToBase64(str) {
-            const bytes = new TextEncoder().encode(str);
-            let bin = '';
-            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-            return btoa(bin);
+        function slugToTitleCase(slug) {
+            return String(slug || '')
+                .replace(/-(ukulele|chords|tabs|tab|akordy|text|pisnicka|ver-\d+|\d{4,})$/gi, '')
+                .replace(/-(ukulele|chords|tabs|tab|akordy|text)$/gi, '')
+                .split('-')
+                .filter(Boolean)
+                .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+                .join(' ');
         }
 
-        function base64ToUtf8(b64) {
-            const bin = atob(b64.replace(/\s/g, ''));
-            const bytes = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-            return new TextDecoder().decode(bytes);
+        window.handleUrlSlugParse = function(rawUrl) {
+            const trimmed = String(rawUrl || '').trim();
+            if (!/^https?:\/\//i.test(trimmed)) return;
+            try {
+                const u = new URL(trimmed);
+                const parts = u.pathname.split('/').filter(Boolean);
+                let artist = '';
+                let title = '';
+
+                if (u.hostname.includes('ultimate-guitar.com')) {
+                    const tabIdx = parts.indexOf('tab');
+                    if (tabIdx !== -1 && parts.length >= tabIdx + 3) {
+                        artist = slugToTitleCase(parts[tabIdx + 1]);
+                        title = slugToTitleCase(parts[tabIdx + 2]);
+                    }
+                } else if (parts.length >= 2) {
+                    const p1 = parts[parts.length - 2];
+                    const p2 = parts[parts.length - 1];
+                    if (!/^(pisen|pisnicka|song|akordy|chords|tab)$/i.test(p1)) {
+                        artist = slugToTitleCase(p1);
+                    }
+                    title = slugToTitleCase(p2);
+                } else if (parts.length === 1) {
+                    title = slugToTitleCase(parts[0]);
+                }
+
+                const artistInput = document.getElementById('edit-artist');
+                const titleInput = document.getElementById('edit-title');
+                if (artist && !artistInput.value.trim()) artistInput.value = artist;
+                if (title && !titleInput.value.trim()) titleInput.value = title;
+
+                if (artist || title) {
+                    const msg = document.getElementById('import-status-msg');
+                    msg.textContent = `✓ Z odkazu rozpoznáno: ${artist ? artist + ' — ' : ''}${title}. Klikni na „Načíst z URL“ nebo vlož zkopírovanou píseň přes „📋 Vložit ze schránky“.`;
+                    msg.style.color = 'var(--ink)';
+                }
+            } catch (e) {}
+        };
+
+        window.openSourceUrlInBrowser = function() {
+            const url = document.getElementById('import-url-input').value.trim();
+            const msg = document.getElementById('import-status-msg');
+            if (!url || !/^https?:\/\//i.test(url)) {
+                msg.textContent = 'Nejdřív vlož platný https:// odkaz do pole výše.';
+                msg.style.color = 'var(--chord)';
+                return;
+            }
+            window.handleUrlSlugParse(url);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        };
+
+        function isCloudflareVerificationText(txt) {
+            return /Performing security verification|challenges\.cloudflare\.com|Incompatible browser extension or network configuration|Just a moment\.\.\.|Attention Required! \| Cloudflare/i.test(txt);
         }
 
-        function setSyncIndicator(text, isConnected = false) {
+        function isChordDomElement(el) {
+            if (!el || el.nodeType !== 1) return false;
+            const tag = el.tagName.toLowerCase();
+            if (el.hasAttribute('data-chord') || el.hasAttribute('data-akord') || el.hasAttribute('data-name')) {
+                const attrVal = (el.getAttribute('data-chord') || el.getAttribute('data-akord') || el.textContent || '').trim();
+                if (isChordToken(attrVal) || splitGluedChords(attrVal)) return true;
+            }
+            const cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+            const txt = (el.textContent || '').trim();
+            if (!txt || txt.length > 24) return false;
+
+            if (tag === 'sup' && (isChordToken(txt) || splitGluedChords(txt))) return true;
+            if (/(^|[\s_-])(chord|chords|akord|akordy|ch|c|crd)([\s_-]|$)/i.test(cls)) {
+                if (isChordToken(txt) || splitGluedChords(txt)) return true;
+            }
+            return false;
+        }
+
+        /**
+         * Parses HTML from clipboard (`text/html`) or fetched webpage DOM (`kytario.com`,
+         * `pisnicky-akordy.cz`, `velkyzpevnik.cz`, `supermusic.cz`, Ultimate Guitar),
+         * converting inline `<span>` chord elements directly into `[Chord]` markers
+         * BEFORE their syllables so adjacent spans never glue into `EmDEm`!
+         */
+        function parseHtmlSongDocument(rawHtml) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(rawHtml, 'text/html');
+
+            // 1. Check for Ultimate Guitar embedded JSON store first
+            const ugStore = doc.querySelector('.js-store');
+            if (ugStore && ugStore.getAttribute('data-content')) {
+                try {
+                    const ugJson = JSON.parse(ugStore.getAttribute('data-content'));
+                    const wikiTab = ugJson?.store?.page?.data?.tab_view?.wiki_tab?.content;
+                    const tabMeta = ugJson?.store?.page?.data?.tab;
+                    if (wikiTab) {
+                        return {
+                            title: tabMeta?.song_name || '',
+                            artist: tabMeta?.artist_name || '',
+                            text: cleanRawSongText(wikiTab)
+                        };
+                    }
+                } catch (e) {}
+            }
+
+            // 2. Extract page title / artist if full webpage was fetched
+            let extractedTitle = '';
+            let extractedArtist = '';
+            const h1 = doc.querySelector('h1');
+            if (h1 && h1.textContent.trim()) {
+                const h1Txt = h1.textContent.trim().replace(/\s+/g, ' ');
+                if (h1Txt.includes(' - ') || h1Txt.includes(' – ')) {
+                    const sp = h1Txt.split(/\s+[-–]\s+/);
+                    extractedArtist = sp[0].trim();
+                    extractedTitle = sp.slice(1).join(' – ').replace(/\s*\(akordy.*$/i, '').trim();
+                } else {
+                    extractedTitle = h1Txt.replace(/\s*\(akordy.*$/i, '').trim();
+                }
+            }
+
+            // 3. Remove noise elements (nav, footer, scripts, chord diagram popups, toolbars)
+            doc.querySelectorAll('script, style, noscript, svg, nav, header, footer, iframe, button, select, input, .navbar, .footer, .menu, .breadcrumbs, .advertising, .ads, .reklama, .chord-diagram, .diagramy, [aria-hidden="true"]').forEach(n => n.remove());
+
+            // Pick best song container if full page was passed
+            const songRoot = doc.querySelector(
+                '#songtext, .song-text, .song-lyrics, .song-body, .lyrics-content, .akordy-text, [class*="song-content"], [class*="lyrics"], article, main, pre'
+            ) || doc.body;
+
+            if (!songRoot) return { title: extractedTitle, artist: extractedArtist, text: '' };
+
+            // 4. Replace every chord DOM element with explicit `[Chord]` marker!
+            const allEls = Array.from(songRoot.querySelectorAll('*'));
+            for (const el of allEls) {
+                if (!el.isConnected) continue;
+                if (isChordDomElement(el)) {
+                    const rawVal = (el.getAttribute('data-chord') || el.getAttribute('data-akord') || el.textContent || '').trim();
+                    const glued = splitGluedChords(rawVal);
+                    let marker = '';
+                    if (glued) {
+                        marker = glued.map(c => `[${c}]`).join(' ');
+                    } else if (isChordToken(rawVal)) {
+                        marker = `[${normalizeMinorSuffix(rawVal)}]`;
+                    } else {
+                        marker = ` ${rawVal} `;
+                    }
+                    // Determine if this chord element lives on a dedicated chord-only row or inline with syllable
+                    const parentText = (el.parentElement ? el.parentElement.textContent : '').trim();
+                    const parentLooksChordRow = el.parentElement && el.parentElement.tagName !== 'PRE' && isChordOnlyLine(parentText);
+                    const replacement = doc.createTextNode(parentLooksChordRow ? ` ${rawVal} ` : marker);
+                    el.replaceWith(replacement);
+                }
+            }
+
+            // 5. Ensure block elements and <br> produce clean line breaks
+            songRoot.querySelectorAll('br').forEach(br => br.replaceWith(doc.createTextNode('\n')));
+            songRoot.querySelectorAll('p, div, section, li, tr, h1, h2, h3, h4, pre').forEach(blk => {
+                blk.prepend(doc.createTextNode('\n'));
+                blk.append(doc.createTextNode('\n'));
+            });
+
+            let extractedText = songRoot.textContent || '';
+            // If lines ended up as pure `[Emi] [D] [Emi]` above a lyric line, convert to space-separated chords or pair cleanly
+            extractedText = extractedText.split('\n').map(line => {
+                const t = line.trim();
+                if (/^(\[[^\]]+\]\s*)+$/.test(t)) {
+                    return t.replace(/\[([^\]]+)\]/g, '$1 ').replace(/\s+/g, ' ').trim();
+                }
+                // Collapse accidental spaces right after inline bracket before syllable only if needed
+                return line;
+            }).join('\n');
+
+            return {
+                title: extractedTitle,
+                artist: extractedArtist,
+                text: cleanRawSongText(extractedText)
+            };
+        }
+
+        function cleanRawSongText(raw) {
+            let txt = String(raw || '')
+                .replace(/\r\n/g, '\n')
+                .replace(/\u00A0/g, ' ')
+                .replace(/\[ch\]/gi, '[')
+                .replace(/\[\/ch\]/gi, ']')
+                .replace(/\[tab\]/gi, '')
+                .replace(/\[\/tab\]/gi, '');
+
+            // Convert [Chord] only lines (without lyrics on same line) to clean chord lines
+            txt = txt.split('\n').map(l => {
+                const t = l.trim();
+                if (/^(\[[A-H][^\]]*\]\s*)+$/.test(t)) {
+                    return t.replace(/\[([^\]]+)\]/g, '$1  ').trim();
+                }
+                return l;
+            }).join('\n');
+
+            const junkLinePatterns = [
+                /^transpozice:?.*$/i,
+                /^tisk(\s*\|\s*stáhnout)?.*$/i,
+                /^stáhnout\s+pdf.*$/i,
+                /^velikost písma.*$/i,
+                /^přidat do (oblíbených|zpěvníku).*$/i,
+                /^hodnocení:.*$/i,
+                /^autor(\s+hudby|\s+textu)?:.*$/i,
+                /^zobrazit\s+akordy.*$/i,
+                /^automatický\s+posun.*$/i,
+                /^difficulty:\s*.*$/i,
+                /^tuning:\s*.*$/i,
+                /^key:\s*.*$/i,
+                /^capo:\s*no\s*capo$/i,
+                /^strumming.*$/i,
+                /^there is no strumming pattern.*$/i,
+                /^by\s+helping\s+ug.*$/i,
+                /^✕$/
+            ];
+
+            const lines = txt.split('\n').map(l => l.replace(/\s+$/, ''));
+            const cleaned = lines.filter(l => !junkLinePatterns.some(rx => rx.test(l.trim())));
+            const joined = cleaned.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+            return repairGluedChordsInSongText(joined);
+        }
+
+        // Direct 1-click URL fetch via user's Cloudflare Worker
+        window.fetchSongDirectlyFromUrl = async function() {
+            const url = document.getElementById('import-url-input').value.trim();
+            const msg = document.getElementById('import-status-msg');
+            const btn = document.getElementById('btn-fetch-url');
+
+            if (!url || !/^https?:\/\//i.test(url)) {
+                msg.textContent = 'Nejdřív vlož platný https:// odkaz na píseň.';
+                msg.style.color = 'var(--chord)';
+                return;
+            }
+
+            window.handleUrlSlugParse(url);
+
+            if (!state.workerUrl) {
+                msg.innerHTML = 'Pro přímé stažení 1 klikem si v <strong>⚙ Nastavení</strong> vlož URL svého 15řádkového Cloudflare Workeru (1 min), nebo teď klepni na <strong>↗ Otevřít zdroj v Safari</strong>, zkopíruj píseň a dej <strong>📋 Vložit ze schránky (HTML + akordy)</strong>.';
+                msg.style.color = 'var(--chord)';
+                return;
+            }
+
+            const origLabel = btn.textContent;
+            btn.textContent = 'Načítám…';
+            btn.disabled = true;
+
+            try {
+                const base = state.workerUrl.replace(/\/+$/, '');
+                const sep = base.includes('?') ? '&' : '?';
+                const res = await fetch(`${base}${sep}url=${encodeURIComponent(url)}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const rawHtml = await res.text();
+
+                if (isCloudflareVerificationText(rawHtml)) {
+                    msg.textContent = 'Cílový web vyžaduje ověření v Safari — klepni na „↗ Otevřít zdroj v Safari“, zkopíruj píseň a dej „📋 Vložit ze schránky (HTML + akordy)“.';
+                    msg.style.color = 'var(--chord)';
+                    return;
+                }
+
+                const parsed = /<[a-z][\s\S]*>/i.test(rawHtml)
+                    ? parseHtmlSongDocument(rawHtml)
+                    : { title: '', artist: '', text: cleanRawSongText(rawHtml) };
+
+                if (parsed.artist && !document.getElementById('edit-artist').value.trim()) {
+                    document.getElementById('edit-artist').value = parsed.artist;
+                }
+                if (parsed.title && !document.getElementById('edit-title').value.trim()) {
+                    document.getElementById('edit-title').value = parsed.title;
+                }
+                if (parsed.text) {
+                    document.getElementById('edit-content').value = parsed.text;
+                    window.updateEditorLivePreview();
+                    msg.textContent = '✓ Píseň i akordy byly přímo načteny z URL a zarovnány!';
+                    msg.style.color = '#3E7B52';
+                    showToast('Načteno přímo z URL');
+                } else {
+                    msg.textContent = 'Stránka se načetla, ale text písně nebyl rozpoznán — zkus prosím „📋 Vložit ze schránky“.';
+                    msg.style.color = 'var(--chord)';
+                }
+            } catch (err) {
+                msg.textContent = 'Spojení s Workerem selhalo. Zkontroluj URL Workeru v ⚙ Nastavení nebo použij „📋 Vložit ze schránky“.';
+                msg.style.color = 'var(--chord)';
+            } finally {
+                btn.textContent = origLabel;
+                btn.disabled = false;
+            }
+        };
+
+        // Rich HTML Clipboard reader (`text/html` + fallback `text/plain`)
+        window.pasteAndCleanFromClipboard = async function() {
+            const msg = document.getElementById('import-status-msg');
+            const area = document.getElementById('edit-content');
+
+            try {
+                // 1. Prefer navigator.clipboard.read() to capture hidden `text/html` spans from Kytario / Safari!
+                if (navigator.clipboard && navigator.clipboard.read) {
+                    try {
+                        const items = await navigator.clipboard.read();
+                        for (const item of items) {
+                            if (item.types.includes('text/html')) {
+                                const blob = await item.getType('text/html');
+                                const htmlStr = await blob.text();
+                                if (htmlStr && !isCloudflareVerificationText(htmlStr)) {
+                                    const parsed = parseHtmlSongDocument(htmlStr);
+                                    if (parsed.text && parsed.text.trim()) {
+                                        area.value = parsed.text;
+                                        window.updateEditorLivePreview();
+                                        msg.textContent = '✓ Vloženo z HTML schránky — akordy i pozice ze stránky byly přesně zachovány!';
+                                        msg.style.color = '#3E7B52';
+                                        showToast('HTML akordy přesně načteny');
+                                        return;
+                                    }
+                                }
+                            }
+                        }
+                    } catch (innerErr) {
+                        // Fall through to readText() if browser restricts clipboard.read()
+                    }
+                }
+
+                // 2. Fallback to plain text + smart glued-chord splitter (`EmDEm` -> `[Emi] [D] [Emi]`)
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const clipText = await navigator.clipboard.readText();
+                    if (!clipText || !clipText.trim()) {
+                        msg.textContent = 'Schránka je prázdná. Zkopíruj nejdřív text s akordy na stránce.';
+                        msg.style.color = 'var(--chord)';
+                        return;
+                    }
+                    if (isCloudflareVerificationText(clipText)) {
+                        msg.textContent = 'Ve schránce je hláška Cloudflare. Počkej v Safari na načtení písně a zkopíruj text.';
+                        msg.style.color = 'var(--chord)';
+                        return;
+                    }
+                    area.value = cleanRawSongText(clipText);
+                    window.updateEditorLivePreview();
+                    msg.textContent = '✓ Text vložen ze schránky a případné slepené akordy byly automaticky rozděleny.';
+                    msg.style.color = '#3E7B52';
+                    showToast('Vloženo a akordy opraveny');
+                    return;
+                }
+
+                msg.textContent = 'Podrž prst přímo v poli „Text a akordy“ níže a zvol Vložit — aplikace automaticky přečte i HTML akordy.';
+                msg.style.color = 'var(--chord)';
+                area.focus();
+            } catch (e) {
+                msg.textContent = 'Podrž prst přímo v poli „Text a akordy“ níže a zvol Vložit — aplikace automaticky přečte HTML akordy ze schránky!';
+                msg.style.color = 'var(--chord)';
+                area.focus();
+            }
+        };
+
+        // Intercept manual iOS/desktop paste inside `#edit-content` to capture `text/html` automatically!
+        function attachRichPasteListener() {
+            const area = document.getElementById('edit-content');
+            if (!area) return;
+            area.addEventListener('paste', (e) => {
+                if (!e.clipboardData) return;
+                const htmlData = e.clipboardData.getData('text/html');
+                const plainData = e.clipboardData.getData('text/plain');
+
+                if (htmlData && /<(span|sup|div|pre|p|a|b|strong)/i.test(htmlData) && !isCloudflareVerificationText(htmlData)) {
+                    const parsed = parseHtmlSongDocument(htmlData);
+                    if (parsed.text && parsed.text.trim()) {
+                        e.preventDefault();
+                        area.value = parsed.text;
+                        window.updateEditorLivePreview();
+                        const msg = document.getElementById('import-status-msg');
+                        msg.textContent = '✓ Při vložení byla rozpoznána HTML vrstva a akordy byly přesně spárovány se slovy!';
+                        msg.style.color = '#3E7B52';
+                        showToast('HTML akordy zarovnány');
+                        return;
+                    }
+                }
+
+                if (plainData && !isCloudflareVerificationText(plainData)) {
+                    e.preventDefault();
+                    const cleaned = cleanRawSongText(plainData);
+                    const start = area.selectionStart || 0;
+                    const end = area.selectionEnd || 0;
+                    area.value = area.value.slice(0, start) + cleaned + area.value.slice(end);
+                    window.updateEditorLivePreview();
+                }
+            });
+        }
+
+        // iOS Safari Share Shortcut handler (`#import=...`)
+        function checkHashImportPayload() {
+            const h = window.location.hash || '';
+            if (!h.startsWith('#import=')) return;
+            const rawEncoded = h.slice('#import='.length);
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            if (!rawEncoded) return;
+
+            try {
+                const decoded = decodeURIComponent(rawEncoded);
+                window.openSongEditor(null);
+
+                // Case 1: JSON payload {"title","artist","url","html","text"}
+                if (decoded.trim().startsWith('{')) {
+                    const obj = JSON.parse(decoded);
+                    if (obj.url) {
+                        document.getElementById('import-url-input').value = obj.url;
+                        window.handleUrlSlugParse(obj.url);
+                    }
+                    const parsed = obj.html ? parseHtmlSongDocument(obj.html) : { title: '', artist: '', text: cleanRawSongText(obj.text || '') };
+                    if (obj.artist || parsed.artist) document.getElementById('edit-artist').value = obj.artist || parsed.artist;
+                    if (obj.title || parsed.title) document.getElementById('edit-title').value = obj.title || parsed.title;
+                    if (parsed.text) document.getElementById('edit-content').value = parsed.text;
+                    window.updateEditorLivePreview();
+                    showToast('Načteno ze Zkratky Safari');
+                    return;
+                }
+
+                // Case 2: Direct URL passed
+                if (/^https?:\/\/\S+$/i.test(decoded.trim())) {
+                    document.getElementById('import-url-input').value = decoded.trim();
+                    window.handleUrlSlugParse(decoded.trim());
+                    if (state.workerUrl) window.fetchSongDirectlyFromUrl();
+                    return;
+                }
+
+                // Case 3: Raw HTML or song text passed from iOS Shortcut
+                const parsed = /<[a-z][\s\S]*>/i.test(decoded)
+                    ? parseHtmlSongDocument(decoded)
+                    : { title: '', artist: '', text: cleanRawSongText(decoded) };
+                if (parsed.artist) document.getElementById('edit-artist').value = parsed.artist;
+                if (parsed.title) document.getElementById('edit-title').value = parsed.title;
+                document.getElementById('edit-content').value = parsed.text;
+                window.updateEditorLivePreview();
+                showToast('Píseň načtena ze Safari');
+            } catch (e) {
+                showToast('Nepodařilo se přečíst data z odkazu');
+            }
+        }
+
+        // =====================================================================
+        // 12. CHORD REFERENCE MODAL (UKULELE G·C·E·A & GUITAR E·A·D·G·H·E)
+        // =====================================================================
+        function renderFretboardSVG(frets, barreFret = 0, label = '') {
+            const numStrings = frets.length; // 4 = Ukulele, 6 = Guitar
+            const numFrets = 4;
+            const positiveFrets = frets.filter(f => f > 0);
+            const maxFret = positiveFrets.length ? Math.max(...positiveFrets) : 1;
+            const minPosFret = positiveFrets.length ? Math.min(...positiveFrets) : 1;
+            const baseFret = maxFret > 4 ? minPosFret : 1;
+
+            const padL = baseFret > 1 ? 20 : 12;
+            const padR = 12;
+            const padT = 18;
+            const padB = 10;
+            const strGap = numStrings === 4 ? 15 : 11.5;
+            const fretGap = 15;
+            const gridW = (numStrings - 1) * strGap;
+            const gridH = numFrets * fretGap;
+            const W = padL + gridW + padR;
+            const H = padT + gridH + padB;
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full max-w-[104px] h-auto mx-auto block" style="color: var(--ink);">`;
+
+            // Top nut or base fret label
+            if (baseFret === 1) {
+                svg += `<line x1="${padL - 0.8}" y1="${padT}" x2="${padL + gridW + 0.8}" y2="${padT}" stroke="currentColor" stroke-width="3"/>`;
+            } else {
+                svg += `<line x1="${padL}" y1="${padT}" x2="${padL + gridW}" y2="${padT}" stroke="currentColor" stroke-width="1.2"/>`;
+                svg += `<text x="${padL - 5}" y="${padT + fretGap * 0.72}" text-anchor="end" font-size="8.5" font-weight="700" fill="currentColor">${baseFret}fr</text>`;
+            }
+
+            // Horizontal frets
+            for (let f = 1; f <= numFrets; f++) {
+                const y = padT + f * fretGap;
+                svg += `<line x1="${padL}" y1="${y}" x2="${padL + gridW}" y2="${y}" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"/>`;
+            }
+
+            // Vertical strings
+            for (let s = 0; s < numStrings; s++) {
+                const x = padL + s * strGap;
+                svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + gridH}" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1"/>`;
+            }
+
+            // Optional barre bar
+            if (barreFret && barreFret >= baseFret && barreFret < baseFret + numFrets) {
+                const relF = barreFret - baseFret + 1;
+                const firstIdx = frets.findIndex(f => f >= barreFret);
+                let lastIdx = frets.length - 1;
+                while (lastIdx > firstIdx && frets[lastIdx] < barreFret) lastIdx--;
+                if (firstIdx !== -1 && lastIdx > firstIdx) {
+                    const x1 = padL + firstIdx * strGap;
+                    const x2 = padL + lastIdx * strGap;
+                    const cy = padT + (relF - 0.5) * fretGap;
+                    svg += `<line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="var(--chord)" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.88"/>`;
+                }
+            }
+
+            // Finger dots & open/muted string markers
+            frets.forEach((f, s) => {
+                const x = padL + s * strGap;
+                if (f < 0) {
+                    svg += `<text x="${x}" y="${padT - 5}" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" opacity="0.55">×</text>`;
+                } else if (f === 0) {
+                    svg += `<circle cx="${x}" cy="${padT - 6.5}" r="2.6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>`;
+                } else {
+                    const rel = f - baseFret + 1;
+                    if (rel >= 1 && rel <= numFrets) {
+                        const cy = padT + (rel - 0.5) * fretGap;
+                        svg += `<circle cx="${x}" cy="${cy}" r="4.1" fill="var(--chord)"/>`;
+                    }
+                }
+            });
+
+            svg += `</svg>`;
+            return label
+                ? `<div class="text-center"><div class="text-[10px] uppercase tracking-wider mb-0.5" style="color: var(--ink-muted);">${esc(label)}</div>${svg}</div>`
+                : svg;
+        }
+
+        function renderChordCardHTML(chordName) {
+            const lookup = CHORD_LIBRARY[chordName] ? chordName : normalizeChordForLookup(chordName);
+            const def = CHORD_LIBRARY[lookup];
+            if (!def) {
+                return `
+                    <div class="p-3 rounded-2xl hairline-box flex flex-col items-center justify-center text-center" style="background-color: var(--surface-elevated);">
+                        <div class="text-sm font-bold mb-1" style="color: var(--chord);">${esc(chordName)}</div>
+                        <div class="text-[11px]" style="color: var(--ink-muted);">Vlastní akord</div>
+                    </div>`;
+            }
+
+            let diagrams = '';
+            if (state.chordInstrument === 'UKU') {
+                diagrams = renderFretboardSVG(def.uku, def.ukuBarre || 0, '');
+            } else if (state.chordInstrument === 'GIT') {
+                diagrams = renderFretboardSVG(def.git, def.gitBarre || 0, '');
+            } else {
+                diagrams = `
+                    <div class="grid grid-cols-2 gap-2 items-end">
+                        ${renderFretboardSVG(def.uku, def.ukuBarre || 0, 'Uku')}
+                        ${renderFretboardSVG(def.git, def.gitBarre || 0, 'Kyt')}
+                    </div>`;
+            }
+
+            return `
+                <div class="p-3 rounded-2xl hairline-box space-y-1.5" style="background-color: var(--surface-elevated);">
+                    <div class="text-sm font-bold text-center" style="color: var(--chord);">${esc(chordName)}</div>
+                    ${diagrams}
+                </div>`;
+        }
+
+        function renderChordModalContent() {
+            document.querySelectorAll('[data-inst-btn]').forEach(btn => {
+                const active = btn.getAttribute('data-inst-btn') === state.chordInstrument;
+                btn.style.backgroundColor = active ? 'var(--ink)' : 'transparent';
+                btn.style.color = active ? 'var(--bg)' : 'var(--ink-muted)';
+            });
+
+            const body = document.getElementById('chord-modal-body');
+            const gridCols = state.chordInstrument === 'BOTH'
+                ? 'grid-cols-2 sm:grid-cols-3'
+                : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5';
+
+            let html = '';
+
+            // Context-aware top section when a song is open
+            if (state.currentSongId) {
+                const song = state.songs.find(s => s.id === state.currentSongId);
+                if (song) {
+                    const activeChords = extractUniqueChordsFromSong(song.content, state.transpose);
+                    if (activeChords.length > 0) {
+                        html += `
+                            <div class="pb-4 hairline-b">
+                                <div class="text-xs uppercase tracking-[0.14em] font-semibold mb-2.5" style="color: var(--chord);">
+                                    Akordy v písni „${esc(song.title)}“
+                                </div>
+                                <div class="grid ${gridCols} gap-2.5">
+                                    ${activeChords.map(renderChordCardHTML).join('')}
+                                </div>
+                            </div>`;
+                    }
+                }
+            }
+
+            const groups = ['Dur', 'Moll', 'Sedmičkové & Ostatní'];
+            groups.forEach(groupName => {
+                const keys = Object.keys(CHORD_LIBRARY).filter(k => CHORD_LIBRARY[k].group === groupName);
+                html += `
+                    <div>
+                        <div class="text-xs uppercase tracking-[0.14em] font-semibold mb-2.5" style="color: var(--ink-muted);">
+                            ${esc(groupName)}
+                        </div>
+                        <div class="grid ${gridCols} gap-2.5">
+                            ${keys.map(renderChordCardHTML).join('')}
+                        </div>
+                    </div>`;
+            });
+
+            body.innerHTML = html;
+        }
+
+        window.openChordModal = function() {
+            renderChordModalContent();
+            openModal('modal-chords');
+        };
+
+        window.setChordInstrument = function(mode) {
+            state.chordInstrument = mode;
+            savePrefsLocally();
+            renderChordModalContent();
+        };
+
+        // =====================================================================
+        // 13. TWO-WAY GITHUB `songs.json` SYNC (UTF-8 SAFE)
+        // =====================================================================
+        function setSyncIndicator(text, ok = false) {
             const el = document.getElementById('sync-status-dot');
             if (!el) return;
-            el.textContent = isConnected ? `● ${text}` : `○ ${text}`;
-            el.style.color = isConnected ? 'var(--chord)' : 'var(--ink-muted)';
+            el.textContent = `${ok ? '●' : '○'} ${text}`;
+            el.style.color = ok ? '#3E7B52' : 'var(--ink-muted)';
         }
 
         function buildSongsJsonPayload() {
@@ -2063,10 +2665,27 @@ In the wind of change`
             }, null, 2);
         }
 
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        function base64ToUtf8(b64) {
+            const clean = String(b64 || '').replace(/\s/g, '');
+            const bin = atob(clean);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder('utf-8').decode(bytes);
+        }
+
         function mergeSongLists(localList, remoteList) {
+            if (!Array.isArray(remoteList) || remoteList.length === 0) return localList;
             const byId = new Map();
-            localList.forEach(s => byId.set(s.id, s));
+            localList.forEach(s => { if (s && s.id) byId.set(s.id, s); });
             remoteList.forEach(r => {
+                if (!r || !r.id) return;
                 const loc = byId.get(r.id);
                 if (!loc || (r.updatedAt || '') >= (loc.updatedAt || '')) {
                     byId.set(r.id, r);
@@ -2075,121 +2694,106 @@ In the wind of change`
             return Array.from(byId.values());
         }
 
-        async function loadStaticSongsJsonIfAvailable() {
-            if (state.gh.owner && state.gh.repo && state.gh.token) {
-                await window.pullFromGitHub(false);
-                return;
-            }
+        async function pushSongsToGitHubQuietly(showFeedback = false) {
+            const { owner, repo, branch, token } = state.gh;
+            if (!owner || !repo || !token) return;
+
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/songs.json`;
+            const headers = {
+                'Accept': 'application/vnd.github+json',
+                'Authorization': `Bearer ${token}`
+            };
+
             try {
-                const res = await fetch(`./songs.json?t=${Date.now()}`, { cache: 'no-store' });
-                if (res.ok) {
-                    const data = await res.json();
-                    const list = Array.isArray(data) ? data : data?.songs;
-                    if (Array.isArray(list) && list.length > 0) {
-                        state.songs = mergeSongLists(state.songs, list);
-                        saveSongsLocally();
-                        window.renderLibrary();
-                        setSyncIndicator('Načteno ze songs.json', false);
-                    }
+                setSyncIndicator('Ukládám…', true);
+                let sha = '';
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch || 'main')}`, {
+                    headers,
+                    cache: 'no-store'
+                });
+                if (getRes.ok) {
+                    const meta = await getRes.json();
+                    sha = meta.sha || '';
                 }
-            } catch (e) {}
+
+                const body = {
+                    message: `10strings sync (${new Date().toISOString().slice(0, 16)})`,
+                    content: utf8ToBase64(buildSongsJsonPayload()),
+                    branch: branch || 'main'
+                };
+                if (sha) body.sha = sha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: { ...headers, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                if (!putRes.ok) throw new Error('GitHub HTTP ' + putRes.status);
+                const putData = await putRes.json();
+                state.gh.lastSha = putData?.content?.sha || '';
+                setSyncIndicator('GitHub sync', true);
+                if (showFeedback) showToast('✓ Synchronizováno s GitHubem');
+            } catch (err) {
+                setSyncIndicator('Chyba syncu', false);
+                if (showFeedback) showToast('Chyba spojení s GitHubem — zkontroluj token a repozitář');
+            }
         }
 
         window.pullFromGitHub = async function(manual = false) {
             const { owner, repo, branch, token } = state.gh;
             const fb = document.getElementById('gh-sync-feedback');
             if (!owner || !repo) {
-                if (manual && fb) fb.textContent = 'Vyplň prosím GitHub uživatele a název repozitáře.';
+                if (manual && fb) fb.textContent = 'Vyplň nejprve GitHub uživatele a název repozitáře.';
                 return;
             }
 
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/songs.json?ref=${encodeURIComponent(branch || 'main')}`;
+            const headers = { 'Accept': 'application/vnd.github+json' };
+            if (token) headers['Authorization'] = `Bearer ${token}`;
+
             try {
-                setSyncIndicator('Synchronizuji…', true);
-                const headers = { 'Accept': 'application/vnd.github+json' };
-                if (token) headers['Authorization'] = `Bearer ${token}`;
-                const brQuery = branch ? `?ref=${encodeURIComponent(branch)}` : '';
-
-                const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/songs.json${brQuery}`, {
-                    headers,
-                    cache: 'no-store'
-                });
-
-                if (res.status === 404) {
-                    if (token) {
-                        await pushSongsToGitHubQuietly(true);
-                        if (manual && fb) fb.textContent = '✓ Vytvořen nový soubor songs.json přímo v repozitáři!';
+                const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (data && data.content) {
+                    const parsed = JSON.parse(base64ToUtf8(data.content));
+                    const remoteSongs = Array.isArray(parsed) ? parsed : parsed?.songs;
+                    if (Array.isArray(remoteSongs)) {
+                        state.songs = manual ? remoteSongs : mergeSongLists(state.songs, remoteSongs);
+                        state.gh.lastSha = data.sha || '';
+                        saveSongsLocally();
+                        if (state.currentSongId) refreshReaderContent();
+                        else window.renderLibrary();
+                        setSyncIndicator('GitHub sync', true);
+                        if (manual) {
+                            if (fb) fb.textContent = `✓ Staženo ${state.songs.length} písní z GitHubu.`;
+                            showToast(`Načteno ${state.songs.length} písní z GitHubu`);
+                        }
                     }
-                    return;
-                }
-
-                if (!res.ok) throw new Error('GitHub HTTP ' + res.status);
-                const fileMeta = await res.json();
-                state.gh.lastSha = fileMeta.sha || '';
-                const decoded = base64ToUtf8(fileMeta.content || '');
-                const parsed = JSON.parse(decoded);
-                const remoteSongs = Array.isArray(parsed) ? parsed : parsed?.songs;
-
-                if (Array.isArray(remoteSongs) && remoteSongs.length > 0) {
-                    state.songs = remoteSongs;
-                    saveSongsLocally();
-                    window.renderLibrary();
-                    if (state.currentSongId) refreshReaderContent();
-                }
-
-                setSyncIndicator('GitHub propojen', true);
-                if (manual) {
-                    if (fb) fb.textContent = `✓ Načteno ${state.songs.length} písní z ${owner}/${repo}/songs.json`;
-                    showToast('Synchronizováno s GitHubem');
                 }
             } catch (err) {
-                setSyncIndicator('Chyba spojení', false);
-                if (manual && fb) fb.textContent = 'Nepodařilo se spojit s GitHubem. Zkontroluj uživatele, repozitář, branch a oprávnění Tokenu (Contents: Read & Write).';
+                if (manual && fb) fb.textContent = 'Nepodařilo se stáhnout songs.json z GitHubu. Zkontroluj údaje a token.';
             }
         };
 
-        async function pushSongsToGitHubQuietly(forceFeedback = false) {
-            const { owner, repo, branch, token } = state.gh;
-            if (!owner || !repo || !token) return;
-
-            const br = branch || 'main';
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/songs.json`;
-            const headers = {
-                'Accept': 'application/vnd.github+json',
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            };
-
-            try {
-                setSyncIndicator('Ukládám…', true);
-                let sha = state.gh.lastSha;
-                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(br)}`, { headers, cache: 'no-store' });
-                if (getRes.ok) {
-                    const meta = await getRes.json();
-                    sha = meta.sha;
-                } else if (getRes.status === 404) {
-                    sha = '';
-                }
-
-                const body = {
-                    message: `Aktualizace zpěvníku 10strings (${state.songs.length} písní)`,
-                    content: utf8ToBase64(buildSongsJsonPayload()),
-                    branch: br
-                };
-                if (sha) body.sha = sha;
-
-                const putRes = await fetch(apiUrl, {
-                    method: 'PUT',
-                    headers,
-                    body: JSON.stringify(body)
-                });
-                if (!putRes.ok) throw new Error('PUT ' + putRes.status);
-                const putData = await putRes.json();
-                state.gh.lastSha = putData?.content?.sha || '';
-                setSyncIndicator('Synchronizováno', true);
-                if (forceFeedback) showToast('Uloženo do songs.json na GitHubu');
-            } catch (e) {
-                setSyncIndicator('Uloženo lokálně', false);
+        async function loadStaticSongsJsonIfAvailable() {
+            if (state.gh.owner && state.gh.repo && state.gh.token) {
+                await window.pullFromGitHub(false);
+                return;
             }
+            if (!/^https?:$/i.test(window.location.protocol)) return;
+            try {
+                const res = await fetch('./songs.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return;
+                const parsed = await res.json();
+                const list = Array.isArray(parsed) ? parsed : parsed?.songs;
+                if (Array.isArray(list) && list.length > 0) {
+                    state.songs = mergeSongLists(state.songs, list);
+                    saveSongsLocally();
+                    if (!state.currentSongId) window.renderLibrary();
+                }
+            } catch (e) {}
         }
 
         window.openSettingsModal = function() {
@@ -2197,9 +2801,28 @@ In the wind of change`
             document.getElementById('gh-repo').value = state.gh.repo || '10strings';
             document.getElementById('gh-branch').value = state.gh.branch || 'main';
             document.getElementById('gh-token').value = state.gh.token;
+            document.getElementById('worker-url-input').value = state.workerUrl || '';
             document.getElementById('gh-sync-feedback').textContent = '';
             syncGuidesToggleUI();
             openModal('modal-settings');
+        };
+
+        window.saveWorkerUrl = function() {
+            state.workerUrl = document.getElementById('worker-url-input').value.trim();
+            savePrefsLocally();
+            showToast(state.workerUrl ? 'URL stahovače uložena' : 'URL stahovače odebrána');
+        };
+
+        window.copyWorkerSnippet = function() {
+            const code = document.getElementById('worker-snippet-code').textContent;
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('Kód Workeru zkopírován'); } catch (e) {}
+            document.body.removeChild(ta);
         };
 
         window.saveAndSyncGitHub = async function() {
@@ -2336,15 +2959,19 @@ In the wind of change`
         // =====================================================================
         // 15. BOOTSTRAP
         // =====================================================================
+        window.addEventListener('hashchange', checkHashImportPayload);
+
         window.addEventListener('DOMContentLoaded', () => {
             loadLocalState();
             applyThemeAndTypography();
             initAppIcon();
+            attachRichPasteListener();
             if (state.gh.owner && state.gh.repo && state.gh.token) {
                 setSyncIndicator('GitHub nastaven', true);
             }
             window.renderLibrary();
             loadStaticSongsJsonIfAvailable();
+            checkHashImportPayload();
         });
     </script>
 </body>
