@@ -1,6 +1,6 @@
 {
   "app": "10strings",
-  "updatedAt": "2026-12-31T14:52:28.319Z",
+  "updatedAt": "2026-12-31T14:52:30.958Z",
   "songs": [
     {
       "id": "song-nirvana-where-did-you-sleep",
@@ -75,9 +75,9 @@
       "capo": "",
       "sourceUrl": "https://pisnicky-akordy.cz/priessnitz/tam-na-poli",
       "content": "Emi          C\nTam na poli\n G              D\nstojí starý strom\nkdyž na něj vylezeš\nuvidíš až za obzor\n\nTam za poli\nje černý les\na kdo se nebojí\nať ho vezme děs\n\nTak jako my tenkrát\nšeptalas mi utíkej\ntak jako my tenkrát\nutíkej a neotáčej se\n\n Emi\nTam ve světě\n   D\ndávno ztraceni\n G\nty jsi šla s ním\na já s ní\n Emi              D\nTam ve světě dávno\n         Emi\njsme se hledali\n\nTam za lesem\nje město veliké\nkdyž vejdeš\nuž nevrátíš se\n\nTak jako my tenkrát\nšeptalas mi utíkej\ntak jako my tenkrát\nutíkej a neotáčej se\n\nTam ve světě\ndávno ztraceni\nty jsi šla s ním\na já s ní\ntam ve světě dávno\njsme se nenašli\n\nTam na poli\nstojí starý strom\nkdyž na něj vylezeš\nuvidíš až za obzor",
-      "likedF": false,
+      "likedF": true,
       "likedJ": false,
-      "updatedAt": "2026-12-31T14:52:27.915Z"
+      "updatedAt": "2026-12-31T14:52:30.717Z"
     }
   ]
 }
