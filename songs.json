@@ -1,6 +1,6 @@
 {
   "app": "10strings",
-  "updatedAt": "2026-12-31T10:07:18.722Z",
+  "updatedAt": "2026-12-31T10:09:42.461Z",
   "songs": [
     {
       "id": "song-nirvana-where-did-you-sleep",
@@ -67,6 +67,17 @@
       "likedF": false,
       "likedJ": true,
       "updatedAt": "2026-12-31T10:07:18.199Z"
+    },
+    {
+      "id": "song-1798711780156-zhwy",
+      "title": "Variace Na Renesancni Tema",
+      "artist": "Vladimir Misik",
+      "capo": "",
+      "content": "Am, F, G, Am,\n    6x\n\n   Am            F          G              Am\n1. Láska je jako večernice, plující černou oblohou.\n                      F      G                       Am\n   Zavřete dveře na petlice, zhasněte v domě všechny svíce.\n                    F     G                Am\n   A opevněte svoje těla, Vy, kterým srdce zkameněla.\n\n C, Cmaj7, Am, F, D, Dm, Em, Am\n\n   Am            F           G              Am\n2. Láska je jako krásná loď, která ztratila kapitána.\n                 F             G                Am\n   Námořníkům se třesou ruce a bojí se, co bude z rána.\n                        F           G            Am\n   Láska je jako bolest z probuzení a horké ruce hvězd,\n                        F     G             Am\n /: které Ti oknem do vězení, květiny sypou ze svatebních cest. :/\n\n C, Cmaj7, Am, C, D, Dm, Em, Am\n\n   Am            F          G              Am\n3. Láska je jako večernice, plující černou oblohou.\n                   F          G               Am\n /: Náš život hoří jako svíce a mrtví milovat nemohou. :/\n\n C, Cmaj7, Am, C, D, Dm, Em, Am",
+      "sourceUrl": "https://pisnicky-akordy.cz/vladimir-misik/variace-na-renesancni-tema",
+      "likedF": true,
+      "likedJ": false,
+      "updatedAt": "2026-12-31T10:09:40.156Z"
     }
   ]
 }
