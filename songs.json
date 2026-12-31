@@ -1,6 +1,6 @@
 {
   "app": "10strings",
-  "updatedAt": "2026-12-31T09:57:34.692Z",
+  "updatedAt": "2026-12-31T09:57:36.638Z",
   "songs": [
     {
       "id": "song-nirvana-where-did-you-sleep",
@@ -41,9 +41,9 @@
       "title": "Wind of Change",
       "capo": "",
       "likedF": false,
-      "likedJ": true,
+      "likedJ": false,
       "sourceUrl": "https://tabs.ultimate-guitar.com/tab/scorpions/wind-of-change-ukulele-1270993",
-      "updatedAt": "2026-12-31T09:15:00Z",
+      "updatedAt": "2026-12-31T09:57:36.261Z",
       "content": "Intro:\nF   Dmi   F   Dmi   Ami   Dmi   G\n\nVerse 1:\nC                  Dmi\nI follow the Moskva, down to Gorky Park\n                    C      Dmi     Ami     G\nListening to the wind of change\nC                    Dmi\nAn August summer night, soldiers passing by\n                    C      Dmi     Ami     G\nListening to the wind of change\n\nChorus:\nC       G          Dmi           G\nTake me to the magic of the moment\n       C            G\nOn a glory night\n          Dmi              G              Ami\nWhere the children of tomorrow dream away\nF              G        C\nIn the wind of change"
     },
     {
